@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>作品说明单与技术方案——《光的形状 · 干涉与衍射实验室》</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    :root {
+      --wine: #9e2a47;
+      --wine-dark: #7d1f37;
+      --wine-tint: #faf5f7;
+      --wine-border: #e5cad2;
+      --ink: #1a1d21;
+      --muted: #525b66;
+      --light: #8c96a3;
+      --line: #e2e6eb;
+      --code-bg: #f6f8fa;
+      font-family: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9ecef;
+      color: var(--ink);
+      font-size: 9.1pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      margin: 12px auto;
+      padding: 13mm 16mm 14mm;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+    @media print {
+      html, body { background: #ffffff; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* Running Header & Footer */
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 7.8pt;
+      color: var(--light);
+      padding-bottom: 5px;
+      border-bottom: 0.7pt solid var(--line);
+      margin-bottom: 11px;
+      flex-shrink: 0;
+    }
+    .running-header .section-tag {
+      color: var(--wine);
+      font-weight: 500;
+    }
+    .page-content {
+      flex: 1;
+      min-height: 0;
+    }
+    .running-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.8pt;
+      color: var(--light);
+      padding-top: 6px;
+      border-top: 0.7pt solid var(--line);
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Title Block */
+    .eyebrow {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--wine);
+      margin: 0 0 3px;
+    }
+    h1.doc-title {
+      font-size: 18pt;
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: 0.3px;
+      color: #111418;
+    }
+    h2.num-heading {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--wine);
+      margin: 11px 0 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    h2.chapter-title {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: var(--wine);
+      margin: 6px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.2pt solid var(--wine);
+    }
+    h2.chapter-title span {
+      color: var(--ink);
+      margin-left: 6px;
+    }
+    h3.sub-heading {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 10px 0 5px;
+      padding-left: 7px;
+      border-left: 2.4pt solid var(--wine);
+      line-height: 1.3;
+    }
+    p {
+      margin: 0 0 6px;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 4px 0 7px;
+      padding-left: 16px;
+    }
+    li {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+    strong { font-weight: 700; color: #111418; }
+    code {
+      font-family: "Consolas", "Cascadia Mono", monospace;
+      font-size: 8.3pt;
+      background: var(--code-bg);
+      border: 0.5pt solid #e4e8ee;
+      border-radius: 3px;
+      padding: 0.5px 4px;
+      color: #24292f;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      background: var(--wine-tint);
+      border-left: 3pt solid var(--wine);
+      padding: 8px 11px;
+      border-radius: 0 4px 4px 0;
+      margin: 6px 0 9px;
+      font-size: 9.2pt;
+    }
+    .callout.strong-box {
+      border: 0.8pt solid var(--wine-border);
+      border-left: 3pt solid var(--wine);
+      border-radius: 4px;
+      padding: 9px 12px;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--wine);
+      margin-bottom: 4px;
+      font-size: 9.4pt;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 9px;
+      font-size: 8.6pt;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 4.5px 6.5px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 0.6pt solid var(--line);
+    }
+    thead th {
+      background: var(--wine-tint);
+      color: #111418;
+      font-weight: 700;
+      border-top: 1.2pt solid var(--wine);
+      border-bottom: 1pt solid var(--wine-border);
+    }
+    tbody tr:last-child td {
+      border-bottom: 1pt solid #c8cfd8;
+    }
+    .kv-table td:first-child,
+    .kv-table td:nth-child(3) {
+      font-weight: 700;
+      background: #f8f9fb;
+      color: #2c333d;
+      white-space: nowrap;
+      width: 15%;
+    }
+    .kv-table {
+      border-top: 1pt solid var(--wine);
+    }
+    .table-caption {
+      font-size: 8.6pt;
+      font-weight: 700;
+      color: #111418;
+      margin: 8px 0 3px;
+    }
+    .table-note {
+      font-size: 7.8pt;
+      color: var(--muted);
+      margin: -4px 0 8px;
+    }
+
+    /* Formula Block */
+    .formula-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 14px;
+      margin: 7px 0;
+      background: #fbfcfd;
+      border: 0.6pt solid var(--line);
+      border-radius: 4px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 10.2pt;
+    }
+    .formula-block .eq {
+      flex: 1;
+      text-align: center;
+    }
+    .formula-block .eq-num {
+      color: var(--muted);
+      font-size: 8.8pt;
+    }
+
+    /* 4-Step Architecture Flow (mimicking reference Fig 4) */
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 5px;
+      margin: 8px 0 4px;
+    }
+    .flow-box {
+      border: 0.8pt solid var(--wine-border);
+      background: var(--wine-tint);
+      border-radius: 5px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 8.2pt;
+      line-height: 1.4;
+    }
+    .flow-box strong {
+      display: block;
+      color: var(--wine);
+      font-size: 8.6pt;
+      margin-bottom: 2px;
+    }
+    .flow-arrow {
+      color: var(--wine);
+      font-weight: 700;
+      font-size: 11pt;
+    }
+
+    /* 2x2 Feature Cards (mimicking reference page 5) */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 6px 0 9px;
+    }
+    .mini-card {
+      background: var(--wine-tint);
+      border-left: 2.5pt solid var(--wine);
+      border-radius: 0 4px 4px 0;
+      padding: 7px 10px;
+      font-size: 8.5pt;
+      line-height: 1.48;
+    }
+    .mini-card strong {
+      display: block;
+      color: var(--wine);
+      margin-bottom: 3px;
+      font-size: 8.9pt;
+    }
+
+    /* Figure & Screenshots */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 10px;
+      margin: 6px 0;
+      align-items: start;
+    }
+    .fig-card {
+      border: 0.7pt solid var(--line);
+      border-radius: 5px;
+      padding: 5px;
+      background: #fafbfc;
+    }
+    .fig-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+      border: 0.5pt solid #d0d7de;
+    }
+    .fig-card.mobile-card img {
+      width: auto;
+      max-width: 100%;
+      max-height: 108mm;
+      margin: 0 auto;
+    }
+    .fig-caption {
+      font-size: 7.9pt;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Bottom Two-Column Code + Refs (mimicking reference page 10) */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    pre.cmd-box {
+      margin: 4px 0 0;
+      padding: 8px 10px;
+      background: var(--wine-tint);
+      border-left: 2.5pt solid var(--wine);
+      border-radius: 0 4px 4px 0;
+      font-family: "Consolas", monospace;
+      font-size: 7.9pt;
+      line-height: 1.52;
+      white-space: pre-wrap;
+      color: #24292f;
+    }
+    .ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      font-size: 8pt;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .ref-list li {
+      margin-bottom: 3px;
+      text-align: left;
+    }
+    .sign-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 0.7pt dashed var(--wine-border);
+      font-size: 8.6pt;
+    }
+    .sign-row span {
+      border-bottom: 0.7pt solid #9aa4b2;
+      padding-bottom: 2px;
+      color: var(--muted);
+    }
+    a { color: var(--wine); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+  <div class="running-header">
+    <span>大学物理课程项目 · 轻量化虚拟仿真实验《光的形状》</span>
+    <span class="section-tag">作品说明单 1/2</span>
+  </div>
+  <div class="page-content">
+    <p class="eyebrow">大学物理课程项目 · 作品说明单</p>
+    <h1 class="doc-title">作品说明单——《光的形状 · 干涉与衍射实验室》</h1>
+
+    <h2 class="num-heading">01 基本信息与访问入口</h2>
+    <table class="kv-table">
+      <tbody>
+        <tr>
+          <td>项目名称</td>
+          <td>光的形状 · 干涉与衍射实验室</td>
+          <td>所属课程</td>
+          <td>大学物理（波动光学模块）</td>
+        </tr>
+        <tr>
+          <td>在线访问</td>
+          <td colspan="3"><strong>https://light-shapes-lab.pages.dev</strong>（Cloudflare Pages 公网 HTTPS，支持桌面与手机扫码）</td>
+        </tr>
+        <tr>
+          <td>交付形式</td>
+          <td>单文件纯静态 H5（<code>dist/index.html</code>，190 KB）</td>
+          <td>运行依赖</td>
+          <td>零外部框架、零 CDN、可完全离线运行</td>
+        </tr>
+        <tr>
+          <td>作者信息</td>
+          <td colspan="3">班级：<strong>计科腾班</strong>　　姓名：<strong>严慧仪</strong>　　学号：<strong>202500204020</strong>（单人自主完成）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="num-heading">02 一句话概述</h2>
+    <div class="callout">
+      <strong>面向波动光学课堂投影与自主探究，构建“解析公式 + 二维 FFT”双引擎轻量化 H5 仿真实验室与快照联动助教，实现 5 类光阑实时演化、坐标对齐测量对照与自然语言答疑评估。</strong>
+    </div>
+
+    <h2 class="num-heading">03 选题背景与仿真目标</h2>
+    <p>
+      干涉与衍射是大学物理波动光学的核心与难点。传统教材多以静态插图与抽象公式呈现，学生在学习“孔径/缝宽与光斑尺寸成反比”、“双缝衍射包络与缺级”、“旋转光阑与二维傅里叶变换方向对应”时难以建立直觉；而常见网页演示往往只做单一预设动画，缺少任意光阑计算、线性光强定量测量或即时问答反馈。
+    </p>
+    <p>
+      本项目围绕<strong>“可交互、可对话、可评估、轻量化”</strong>四大目标展开：① 覆盖单缝、双缝、多缝光栅、圆孔与任意形状自由绘制五类光阑；② 面向 <code>1280 × 720</code> 课堂投影设计首屏，使观众在 3 秒内看清“拖哪里、看哪里、读哪个数”，并将 2D 光屏与水平光强截面像素级对齐；③ 内置深度绑定实时实验快照的实验助教，支持自然语言物理提问、光屏理论位置标注、一键参数对照与预测-实验-解释纠错闭环。
+    </p>
+
+    <h2 class="num-heading">04 整体技术路线与 AI 赋能思路</h2>
+    <ul>
+      <li><strong>双引擎物理仿真内核</strong>：标准光阑采用夫琅禾费远场解析表达式（含高精度分段贝塞尔函数 <code>J₁</code>），自由绘制光阑采用 <code>256 × 256</code> 像素光阑（5 μm 分辨率）与 <code>1024 × 1024</code> 零填充二维基 2-FFT，并通过 Web Worker 异步调度保证交互流畅；线性相对光强 <code>I / I(0)</code> 与对数显示增益严格解耦。</li>
+      <li><strong>渐进式交互与投影优先布局</strong>：采用原生 HTML/CSS/JavaScript 零框架构建，通过 <code>build.mjs</code> 打包为单个离线 <code>dist/index.html</code>。首屏仅突出当前实验的唯一主滑块、完整光屏、对齐截面与关键读数；光源参数、次要几何参数、显示设置与测量记录均采用按需展开，兼顾桌面投影与 375 px 手机端。</li>
+      <li><strong>AI 协同开发与可对话助教</strong>：开发期以 AI 协助代码重构、UI 双方案原型对比与自动化单测编写，个人主导物理口径审核、布局取舍与真机验收纠偏；成品内置本地自然语言意图解析引擎（诚实标注本地规则驱动并预留大模型适配器接口），结合实时实验参数完成对话答疑与评估。</li>
+    </ul>
+
+    <h2 class="num-heading">05 关键验证结果</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">验证维度</th>
+          <th style="width:22%">对照基准 / 阈值</th>
+          <th style="width:26%">本系统实测结果</th>
+          <th style="width:30%">验证方式与依据</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>解析物理规律校验</strong></td>
+          <td>理论暗环 / 条纹间距公式</td>
+          <td><strong>14 / 14 项全通过</strong>（圆孔 r₁ = 20.28 mm，双缝 Δu = 17.73 mm）</td>
+          <td><code>npm test</code> → <code>tests/physics.test.cjs</code> 与 <code>docs/physics-validation.json</code></td>
+        </tr>
+        <tr>
+          <td><strong>FFT 与解析一致性</strong></td>
+          <td>能量守恒与归一化光强误差</td>
+          <td>最大绝对差 <strong>≤ 0.00827</strong>；Parseval 误差 <strong>≤ 1.2 × 10⁻¹³</strong></td>
+          <td>单缝/双缝/光栅/圆孔四类光阑独立 FFT-解析交叉校验</td>
+        </tr>
+        <tr>
+          <td><strong>助教对话与评估校验</strong></td>
+          <td>快照、标注、对话调参、三关评估</td>
+          <td><strong>13 / 13 项全通过</strong>（含自然语言操控、3 关评估与报告）</td>
+          <td><code>tests/assistant.test.cjs</code> 自动化契约测试</td>
+        </tr>
+        <tr>
+          <td><strong>公网部署与多端实测</strong></td>
+          <td>1280×720 投影 / 375px 手机</td>
+          <td><strong>HTTP 200</strong>；<strong>0 控制台报错</strong>；手机端 <strong>0 横向溢出</strong></td>
+          <td>Cloudflare Pages 线上验证与真机/内置浏览器逐项实测</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="running-footer">
+    <span>《光的形状 · 干涉与衍射实验室》项目方案文档</span>
+    <span>第 1 页 / 共 6 页</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+  <div class="running-header">
+    <span>大学物理课程项目 · 轻量化虚拟仿真实验《光的形状》</span>
+    <span class="section-tag">作品说明单 2/2</span>
+  </div>
+  <div class="page-content">
+    <p class="eyebrow">大学物理课程项目 · 作品说明单（续）</p>
+    <h1 class="doc-title">06 运行复现 · 07 核心看点 · 08 局限边界 · 09 声明</h1>
+
+    <h2 class="num-heading">06 如何运行与复现</h2>
+    <table class="kv-table">
+      <tbody>
+        <tr>
+          <td>公网直接访问</td>
+          <td colspan="3">浏览器打开或微信扫码访问 <strong>https://light-shapes-lab.pages.dev</strong>（无需安装任何插件，桌面/手机自适应）</td>
+        </tr>
+        <tr>
+          <td>离线单文件运行</td>
+          <td colspan="3">解压提交包后，直接将 <code>dist/index.html</code> 拖入任意现代浏览器，或执行 <code>npm start</code> 后访问 <code>http://127.0.0.1:8765/dist/index.html</code></td>
+        </tr>
+        <tr>
+          <td>测试与构建命令</td>
+          <td colspan="3">
+            在项目根目录（Node.js 18+）依次执行：<br/>
+            1) <code>npm test</code> —— 运行 14 项物理数值校验 + 13 项助教规则单测（约 2 秒）<br/>
+            2) <code>npm run build</code> —— 执行 <code>build.mjs</code> 嵌入全部 CSS/JS，生成 190 KB 单文件 <code>dist/index.html</code>
+          </td>
+        </tr>
+        <tr>
+          <td>核心源码结构</td>
+          <td colspan="3"><code>optics.js</code>（解析与 FFT 物理内核）、<code>app.js</code>（渲染与交互）、<code>assistant-core.js</code> / <code>assistant.js</code>（自然语言问答与对照/挑战引擎）、<code>index.html</code> / <code>styles.css</code> / <code>assistant.css</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="num-heading">07 核心亮点与评审看点</h2>
+    <div class="callout strong-box">
+      <p style="margin-bottom:5px"><strong>① 3 秒看懂的课堂投影交互：</strong>经过两轮界面重构与方案 A/B 对比，最终采用“紧凑左侧操作台 + 宽幅同轴观察台”。拖动当前实验的唯一主滑块时，2D 衍射光屏、水平坐标像素级对齐的光强截面以及大字号理论读数同步联动，告别参数堆叠与频繁滚屏。</p>
+      <p style="margin-bottom:5px"><strong>② 严谨的物理仿真与自由光阑 FFT：</strong>除标准解析模型外，支持任意形状自由手绘光阑实时 1024×1024 零填充 FFT；严格区分“对数显示增益”与“线性相对光强读数”，并实时计算菲涅耳数 <code>N<sub>F</sub></code> 给出远场适用阈值警告。</p>
+      <p style="margin-bottom:0"><strong>③ 深度融入实验闭环的语音+对话助教：</strong>直接读取当前实验快照，支持<strong>浏览器原生 Web Speech API 语音提问与播报</strong>、自然语言直接生成参数对照操作卡（如“把孔径调到 0.5 mm”）、光屏理论虚线标注，以及圆孔/双缝/波长<strong>三关阶梯预测评估与评估报告</strong>。</p>
+    </div>
+
+    <h2 class="num-heading">08 局限与能力边界</h2>
+    <ul>
+      <li><strong>物理近似边界</strong>：当前采用标量、傍轴、夫琅禾费远场衍射近似，不涵盖菲涅耳近场衍射、偏振矢量效应及多色白光色散；当 <code>N<sub>F</sub> &gt; 0.1</code> 时界面主动提示增大屏距或缩小光阑。</li>
+      <li><strong>数值采样精度限制</strong>：自由绘制模式基于 <code>256 × 256</code> 网格（像素宽 5 μm），最小可分辨光阑细节受网格分辨率制约；显示波长颜色为 sRGB 屏幕近似呈色。</li>
+      <li><strong>对话引擎边界</strong>：为保证零密钥、纯静态离线稳定运行，当前问答由本地物理意图解析与规则引擎驱动（诚实标注“本地规则回复 / 预留大模型接口”），对超出光学实验主题的开放域闲聊会主动引导回当前实验参数。</li>
+    </ul>
+
+    <h2 class="num-heading">09 AI 工具使用与来源声明</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%">工具 / 开源依赖 / 文献</th>
+          <th style="width:42%">具体使用环节</th>
+          <th style="width:32%">来源与合规说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AI 编程助手（Antigravity / Gemini）</strong></td>
+          <td>辅助双方案 UI 原型生成、渐进交互样式重构、自然语言规则编写、自动化单测与文档排版</td>
+          <td>本人主导需求定义、物理核验、方案选型与全部功能实测，无搬运他人成品</td>
+        </tr>
+        <tr>
+          <td><strong>原生 HTML / CSS / JS + Web Worker</strong></td>
+          <td>全部前端界面、Canvas 渲染、解析公式与二维基 2-FFT 物理内核</td>
+          <td>零第三方运行时框架，完全自主构建并打包为单文件 <code>dist/index.html</code></td>
+        </tr>
+        <tr>
+          <td><strong>Cloudflare Pages</strong></td>
+          <td>静态 H5 公网 HTTPS 托管与扫码访问</td>
+          <td>免费静态托管服务，仅托管本项目的静态输出文件</td>
+        </tr>
+        <tr>
+          <td><strong>物理理论参考</strong></td>
+          <td>夫琅禾费标量衍射、艾里斑零点与多缝光栅公式核对</td>
+          <td>TU Delft 公开交互教材 <em>Scalar Diffraction Optics</em> 及大学物理教材</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-note">注：本项目所有测试数据与屏幕光强均为本地数学模型实时仿真生成，不伪造实验数据，不将本地规则伪装成已接入云端大模型。</p>
+  </div>
+  <div class="running-footer">
+    <span>《光的形状 · 干涉与衍射实验室》项目方案文档</span>
+    <span>第 2 页 / 共 6 页</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page">
+  <div class="running-header">
+    <span>大学物理课程项目 · 轻量化虚拟仿真实验《光的形状》</span>
+    <span class="section-tag">第一章 · 选题背景　第二章 · 技术路线与物理模型</span>
+  </div>
+  <div class="page-content">
+    <h2 class="chapter-title">第一章<span>选题背景与仿真目标</span></h2>
+
+    <h3 class="sub-heading">1.1 教学痛点与选题动因</h3>
+    <p>
+      在大学物理“光的干涉与衍射”章节中，学生需要同时理解空间域（光阑几何形状与尺寸）与频率域（观察屏二维光强分布）之间的傅里叶变换对偶关系。课堂教学与课后复习普遍面临三类痛点：
+    </p>
+    <ul>
+      <li><strong>几何尺度反比直觉难建立</strong>：许多初学者直觉认为“圆孔越大、光斑越大”，难以理解孔径加倍为何导致艾里斑第一暗环半径减半。</li>
+      <li><strong>二维图案与一维光强曲线割裂</strong>：教材往往分开展示二维暗室照片与一维光强公式曲线，学生难以将暗纹、次极大、双缝缺级在空间上逐一对应。</li>
+      <li><strong>传统仿真缺少定量反馈与对话引导</strong>：普通交互动画仅提供滑块拖动，缺少线性光强探针、前后曲线同坐标对照，以及面向学生疑问的即时引导与纠错。</li>
+    </ul>
+
+    <h3 class="sub-heading">1.2 核心仿真目标与“3 秒投影”设计准则</h3>
+    <p>
+      针对上述痛点，本项目确立了明确的验收准则：<strong>在 <code>1280 × 720</code> 的课堂投影画面上，第一次看到网站的人应在 3 秒内指出“拖哪里、看哪里、读哪个数”</strong>。具体拆解为四项工程目标：① 支持单缝、双缝、多缝光栅、圆孔与自由绘制五种光阑；② 保证物理公式、单位与归一化口径严格准确；③ 实现自由自然语言问答、光屏标注、对照实验与预测挑战一体化；④ 严格遵守轻量化原则，以单个 <code>190 KB</code> 纯静态 H5 文件交付并公网可访问。
+    </p>
+
+    <h2 class="chapter-title" style="margin-top:14px">第二章<span>整体技术路线与物理模型实现</span></h2>
+
+    <h3 class="sub-heading">2.1 夫琅禾费远场标量衍射数学模型</h3>
+    <p>
+      设单色相干平面波（波长 <code>λ</code>）垂直均匀照射透射函数为 <code>t(ξ, η)</code> 的平面光阑，在距离为 <code>L</code> 的远场观察屏上，复振幅分布正比于光阑透射函数的二维傅里叶变换，归一化相对光强 <code>I(x, y) / I(0)</code> 满足：
+    </p>
+    <div class="formula-block">
+      <div class="eq">I(x, y) ∝ | ℱ{ t(ξ, η) }( x / (λL),  y / (λL) ) |²,　　N<sub>F</sub> = r<sub>max</sub>² / (λL) ≤ 0.1</div>
+      <div class="eq-num">(1)</div>
+    </div>
+    <p>
+      其中 <code>r<sub>max</sub></code> 为光阑相对原点的最远透光点半径，<code>N<sub>F</sub></code> 为菲涅耳数。系统以 <code>N<sub>F</sub> ≤ 0.1</code> 作为保守的远场教学提示阈值；一旦超限，左侧读数卡立即展示琥珀色适用条件警告。对标准光阑，系统直接采用解析式计算并给出对应理论特征尺度：
+    </p>
+    <ul>
+      <li><strong>圆孔衍射</strong>：艾里斑分布 <code>[2 J₁(u) / u]²</code>，第一暗环半径 <code>r₁ ≈ 1.2197 λL / D</code>（<code>J₁</code> 采用分段有理逼近 + 渐近展开确保全屏无溢出）。</li>
+      <li><strong>单缝衍射</strong>：二维矩形 <code>sinc²(π a u / λL) · sinc²(π h v / λL)</code>，中央主极大半宽 <code>u₁ = λL / a</code>。</li>
+      <li><strong>双缝与 N 缝光栅</strong>：单缝衍射包络乘以多缝干涉因子 <code>[sin(N π d u / λL) / (N sin(π d u / λL))]²</code>，相邻主极大周期 <code>Δu = λL / d</code>。</li>
+    </ul>
+
+    <h3 class="sub-heading">2.2 解析 + 二维 FFT 双引擎与系统架构</h3>
+    <p>
+      为兼顾“标准光阑高精度解析”与“任意手绘光阑实时仿真”，核心模块 <code>optics.js</code> 实现双路径计算：标准光阑在 513×513 网格上直接解析求值（含旋转坐标变换，单次约 19–25 ms）；自由绘制光阑将 <code>256 × 256</code> 透光掩膜（像素宽 5 μm，视野 1.28 mm）零填充至 <code>1024 × 1024</code> 执行二维基 2-FFT，再双线性插值映射到包含原点的 <code>513 × 513</code> 观察屏，并通过 Web Worker 异步执行以防主线程卡顿。
+    </p>
+
+    <div class="flow-row">
+      <div class="flow-box">
+        <strong>1. 参数与光阑层</strong>
+        5 类光阑 / 波长 / 屏距<br/>自由画布 256² 掩膜
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">
+        <strong>2. 双引擎物理内核</strong>
+        标准解析式 + 1024² FFT<br/>Web Worker 异步计算
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">
+        <strong>3. 同轴可视化层</strong>
+        2D 光屏 + 像素对齐截面<br/>线性探针 / 虚线对照
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">
+        <strong>4. 实验助教闭环</strong>
+        实时快照 + 自然语言问答<br/>光屏标注 / 预测挑战
+      </div>
+    </div>
+    <p class="fig-caption">图 1：《光的形状》轻量化端到端系统架构（全模块经 <code>build.mjs</code> 打包为单个离线 <code>dist/index.html</code>）</p>
+  </div>
+  <div class="running-footer">
+    <span>《光的形状 · 干涉与衍射实验室》项目方案文档</span>
+    <span>第 3 页 / 共 6 页</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page">
+  <div class="running-header">
+    <span>大学物理课程项目 · 轻量化虚拟仿真实验《光的形状》</span>
+    <span class="section-tag">第二章（续） · 数值验证　第三章 · AI 赋能与个人思考</span>
+  </div>
+  <div class="page-content">
+    <h3 class="sub-heading">2.3 14 项物理数值自检与误差验证</h3>
+    <p>
+      为杜绝“只看画面像、数值算不对”的隐患，项目编写了独立的自动化验证脚本 <code>tests/physics.test.cjs</code>（输出留档于 <code>docs/physics-validation.json</code>），对解析零点、尺度相似性、FFT-解析一致性、网格收敛性与平移不变性逐项校验，结果如表 1 所示：
+    </p>
+    <div class="table-caption">表 1：物理内核关键数值验证结果（摘自 <code>npm test</code> 实测，14 / 14 项全部通过）</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:33%">校验项目</th>
+          <th style="width:35%">实测指标与误差</th>
+          <th style="width:32%">物理含义验证</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>标准光阑特征尺度校验</td>
+          <td>圆孔 r₁ = <strong>20.277 mm</strong>；双缝 Δu = <strong>17.733 mm</strong>；单缝 u₁ = <strong>66.500 mm</strong></td>
+          <td>与理论解析式零点误差 &lt; 10⁻¹²，验证反比与比例律</td>
+        </tr>
+        <tr>
+          <td>单缝 / 圆孔 FFT vs 解析</td>
+          <td>最大绝对误差 <strong>0.00136 / 0.00200</strong>；Parseval 误差 <strong>≤ 1.2 × 10⁻¹³</strong></td>
+          <td>二维 FFT 能量守恒与空间频谱映射严格一致</td>
+        </tr>
+        <tr>
+          <td>双缝 / 光栅 FFT vs 解析</td>
+          <td>最大绝对误差 <strong>0.00778 / 0.00827</strong>；Parseval 误差 <strong>≤ 4.1 × 10⁻¹⁴</strong></td>
+          <td>多缝干涉尖峰与衍射包络调制数值吻合</td>
+        </tr>
+        <tr>
+          <td>非网格对齐狭缝收敛性</td>
+          <td>128² RMS <strong>0.0160</strong> → 256² RMS <strong>0.00238</strong>（降幅 6.7×）</td>
+          <td>验证 256×256 采样网格具备良好数值收敛性</td>
+        </tr>
+        <tr>
+          <td>平移不变性与边界健壮性</td>
+          <td>平移最大误差 <strong>1.55 × 10⁻¹⁵</strong>；中心归一化 = 1；空光阑安全归零</td>
+          <td>满足傅里叶变换移相不改模平方，无 NaN/Inf</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="chapter-title" style="margin-top:12px">第三章<span>AI 赋能实现思路与个人设计思考</span></h2>
+
+    <h3 class="sub-heading">3.1 个人主导 + AI 协同的四轮关键工程迭代</h3>
+    <p>
+      在开发过程中，AI 工具被定位为高效编码与排版协作者，而<strong>教学场景判断、信息层级取舍、物理口径把关与真机问题纠偏均由本人主导完成</strong>，完整经历了四轮关键演进：
+    </p>
+    <ol>
+      <li><strong>从“平铺三栏”到“3 秒投影首屏”的布局重构</strong>：初版虽已美化配色，但在课堂投影视角下存在左侧参数过多、光强截面被挤出首屏、视觉焦点分散的问题。据此提出“先给两套结构差异明显的 <code>1280 × 720</code> 原型对比（主滑块置底方案 A vs 紧凑左控方案 B）”，最终亲自拍板采用方案 B，并要求保留波长光谱渐变与彩色波长点以强化光学直觉。</li>
+      <li><strong>发现并修正原型与真机缺陷</strong>：在原型审核中识别出贝塞尔函数高阶截断导致的边角白环溢出、浮层遮挡光屏、移动端吸顶顶栏遮挡标题，以及宽屏（1920×1080）下光屏占比偏小等问题，逐项驱动修正为随视口高度自适应的网格布局。</li>
+      <li><strong>补齐“可对话”自然语言理解缺口</strong>：对照课程要求自查发现，原助教输入框对自由打字提问会直接拒答。遂新增本地自然语言物理问答引擎，并在单测中捕获并修复了“显示增益影响测量吗”误匹配至“测量”规则的优先级冲突。</li>
+      <li><strong>完成公网静态化部署与单文件校验</strong>：通过 <code>build.mjs</code> 实现零外部依赖单文件构建，并借助 Cloudflare Pages 完成公网 HTTPS 上线与线上 HTTP 200 核验。</li>
+    </ol>
+
+    <h3 class="sub-heading">3.2 成品 H5 中的“可交互、可对话、可评估”助教设计</h3>
+    <p>
+      实验助教并非独立于画面的普通聊天窗口，而是通过 <code>window.LightLab</code> 桥接接口与实时实验快照深度耦合：
+    </p>
+    <div class="card-grid-2">
+      <div class="mini-card">
+        <strong>实验问答 · 自然语言、语音与实时快照</strong>
+        识别 12 类物理提问并代入实时数值作答；支持浏览器原生 Web Speech API 语音提问与回复播报，无需外部密钥。
+      </div>
+      <div class="mini-card">
+        <strong>对话调参 · 一句话生成对照操作卡</strong>
+        支持输入或说出“把孔径调到 0.5 mm”“双缝间距减半对比”“换成红光看看”，自动生成前后参数确认卡并一键对照。
+      </div>
+      <div class="mini-card">
+        <strong>光屏联动 · 理论位置标注与防过时校验</strong>
+        回答附带“在光屏上标注”按钮，在二维图案叠加虚线暗环或条纹周期；参数变动后自动清除旧标注并拒绝过时标注。
+      </div>
+      <div class="mini-card">
+        <strong>三关评估 · 预测-实验-解释与评估报告</strong>
+        覆盖圆孔孔径、双缝间距与波长缩放 3 关阶梯挑战，记录通过进度与一次正确率，通关后自动生成薄弱点复习小结。
+      </div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>《光的形状 · 干涉与衍射实验室》项目方案文档</span>
+    <span>第 4 页 / 共 6 页</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page">
+  <div class="running-header">
+    <span>大学物理课程项目 · 轻量化虚拟仿真实验《光的形状》</span>
+    <span class="section-tag">第四章 · 系统界面展示与用户手册</span>
+  </div>
+  <div class="page-content">
+    <h2 class="chapter-title">第四章<span>系统界面展示与用户手册</span></h2>
+
+    <h3 class="sub-heading">4.1 桌面端与移动端真实运行界面</h3>
+    <div class="fig-grid">
+      <div>
+        <div class="fig-card" style="margin-bottom:7px">
+          <img src="report-assets/desktop-compare.png" alt="1280x720 桌面首屏与前后对照" />
+          <div class="fig-caption">图 2：<code>1280 × 720</code> 桌面端实测（圆孔孔径 0.32 → 0.64 mm 前后对照，实虚线截面坐标严格对齐）</div>
+        </div>
+        <div class="fig-card">
+          <img src="report-assets/desktop-expanded.png" alt="桌面端展开光源与显示设置" />
+          <div class="fig-caption">图 3：按需展开光源彩色光谱滑块、更多光阑参数、显示设置浮层与右侧实验助教</div>
+        </div>
+      </div>
+      <div class="fig-card mobile-card">
+        <img src="report-assets/mobile-view.png" alt="375x812 移动端界面" />
+        <div class="fig-caption">图 4：<code>375 × 812</code> 手机端实测（双缝 650 nm 对照 + 助教光屏虚线标注，0 横向溢出）</div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">4.2 用户手册（课堂演示与自主实验操作指南）</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">功能模块</th>
+          <th style="width:42%">操作步骤</th>
+          <th style="width:40%">观察要点与交互细节</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 切换实验与主调参</strong></td>
+          <td>点击左上角实验名称下拉（如<code>圆孔衍射 ▾</code>）切换五种光阑；直接拖动下方高亮主滑块。</td>
+          <td>切换后主滑块、提示语与关键读数自动联动；拖动时 2D 光屏、水平截面与大字号理论值实时同步。</td>
+        </tr>
+        <tr>
+          <td><strong>2. 光源与次要参数</strong></td>
+          <td>点击 <code>● 532 nm · 10.0 m ▾</code> 展开波长与屏距；点击 <code>更多光阑参数 ▾</code> 调旋转角、缝高或缝数。</td>
+          <td>提供 450/532/650 nm 快捷预设；悬停或聚焦读数卡 <code>公式 ⓘ</code> 可查看对应解析公式。</td>
+        </tr>
+        <tr>
+          <td><strong>3. 自由绘制光阑</strong></td>
+          <td>选择<code>自由绘制光阑</code>或点击左下角<code>自由绘制 →</code>，使用画笔、橡皮、撤销、清空编辑透光区。</td>
+          <td>光阑画布自动放大，白色区域透光；支持键盘方向键移动画笔、空格绘制，实时触发二维 FFT。</td>
+        </tr>
+        <tr>
+          <td><strong>4. 测量、对照与显示</strong></td>
+          <td>点击<code>测量</code>进入探针模式并<code>记录此位置</code>；点击<code>保存对照</code>再改参数；点击<code>显示设置 ▾</code>调视野与增益。</td>
+          <td>已有测点时入口显示<code>测量记录 · N</code>；保存对照后右侧直接列出参数与结果差值；增益不影响线性读数。</td>
+        </tr>
+        <tr>
+          <td><strong>5. 实验助教与导出</strong></td>
+          <td>点击顶栏<code>实验助教</code>打开问答/对照/预测挑战；点击顶栏<code>导出</code>下载本次实验完整数据。</td>
+          <td>支持自然语言打字提问与光屏虚线标注；导出 JSON 含全部参数、测点与 513 点线性光强截面数据。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="running-footer">
+    <span>《光的形状 · 干涉与衍射实验室》项目方案文档</span>
+    <span>第 5 页 / 共 6 页</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="page">
+  <div class="running-header">
+    <span>大学物理课程项目 · 轻量化虚拟仿真实验《光的形状》</span>
+    <span class="section-tag">第五章 · 可行性说明、学术诚信声明与参考资料</span>
+  </div>
+  <div class="page-content">
+    <h2 class="chapter-title">第五章<span>可行性说明、局限反思与学术诚信声明</span></h2>
+
+    <h3 class="sub-heading">5.1 技术、教学与部署可行性说明</h3>
+    <ul>
+      <li><strong>技术与性能可行性</strong>：纯原生前端 + Web Worker 实现，打包后单文件仅 <code>190 KB</code>，无任何第三方框架或外链字体依赖。标准光阑单次计算约 <code>19–25 ms</code>，自由绘制 <code>1024 × 1024</code> 零填充 FFT 约 <code>150 ms</code>，在普通笔记本电脑与手机浏览器上均可流畅交互。</li>
+      <li><strong>教学与答辩可行性</strong>：首屏针对 <code>1280 × 720</code> 投影仪分辨率专项优化，关键数值字号醒目、水平物理坐标严格对齐；同时支持键盘微调、减弱动效开关与全屏观察，满足课堂大屏演示与手机扫码自测双重需求。</li>
+      <li><strong>部署与运维可行性</strong>：已部署于 Cloudflare Pages 全球静态边缘网络（<code>https://light-shapes-lab.pages.dev</code>），免服务器运维、零费用、HTTPS 长期可访问；后续更新仅需本地执行 <code>npm run build</code> 并重新上传 <code>dist/index.html</code>，公网链接与二维码保持不变。</li>
+    </ul>
+
+    <h3 class="sub-heading">5.2 物理近似边界与后续演进方向</h3>
+    <p>
+      本系统严格界定在标量、傍轴、单色夫琅禾费远场近似范围内，不夸大仿真适用域。未来如需进一步拓展，可沿三个方向演进：① 在 <code>optics.js</code> 中补充角谱传播算法以支持菲涅耳近场衍射；② 扩充预测挑战题库至双缝、光栅与波长三阶关卡并记录作答得分；③ 通过已预留的 <code>window.LightLabAssistantAdapter</code> 接口接入本地或合规云端大模型，进一步增强开放域自然语言解析能力。
+    </p>
+
+    <h3 class="sub-heading">5.3 学术诚信声明</h3>
+    <div class="callout strong-box">
+      <div class="callout-title">个人原创性与学术诚信声明</div>
+      <p style="margin-bottom:5px">
+        本人郑重声明：本项目《光的形状 · 干涉与衍射实验室》为本人独立选题并主导设计完成的大学物理课程个人作业。项目严格遵守课程轻量化与真实性要求，<strong>未抄袭或搬运任何完整开源项目，未伪造仿真数据或实验结果</strong>。
+      </p>
+      <p style="margin-bottom:5px">
+        开发过程中合理使用 AI 编程工具辅助代码编写、界面原型对比、自动化测试与文档排版，所有物理公式、数值校验、布局方案取舍、真机/浏览器核验及线上部署均由本人亲自审核与把关；系统内已如实标注“仿真数据”与“本地规则回复 / 预留大模型接口”。如存在违反学术诚信行为，本人愿承担相应责任。
+      </p>
+      <div class="sign-row">
+        <span>班级：<strong>计科腾班</strong></span>
+        <span>姓名：<strong>严慧仪</strong></span>
+        <span>学号：<strong>202500204020</strong></span>
+        <span>日期：<strong>2026 年 12 月 7 日</strong></span>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">5.4 端到端复现命令与主要参考资料</h3>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:8.8pt">本地验证与构建命令（27 项测试全通过）：</strong>
+        <pre class="cmd-box"># 1. 运行物理模型与助教自动化单元测试
+npm test
+
+# 2. 构建单文件离线 H5 (dist/index.html)
+npm run build
+
+# 3. 启动本地 HTTP 预览服务
+npm start
+# 访问 http://127.0.0.1:8765/dist/index.html</pre>
+      </div>
+      <div>
+        <strong style="font-size:8.8pt">主要参考文献与理论依据：</strong>
+        <ul class="ref-list">
+          <li>[1] Goodman J W. <em>Introduction to Fourier Optics</em> (4th ed.). W. H. Freeman, 2017.</li>
+          <li>[2] Hecht E. <em>Optics</em> (5th ed.). Pearson Education, 2017.</li>
+          <li>[3] TU Delft Interactive Textbooks. <em>Chapter 6: Scalar Diffraction Optics</em>, 2022.</li>
+          <li>[4] 程守洙, 江之永.《普通物理学（波动光学部分）》. 高等教育出版社.</li>
+          <li>[5] Cooley J W, Tukey J W. An algorithm for the machine calculation of complex Fourier series. <em>Math. Comp.</em>, 1965.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>《光的形状 · 干涉与衍射实验室》项目方案文档</span>
+    <span>第 6 页 / 共 6 页</span>
+  </div>
+</section>
+
+</body>
+</html>

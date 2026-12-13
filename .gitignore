@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.zip
+_submit_stage/
+docs/_report_tmp.*
+.DS_Store
+Thumbs.db
+~$*

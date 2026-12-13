@@ -1,0 +1,11 @@
+{
+  "name": "light-shapes-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline interference and diffraction laboratory",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/physics.test.cjs && node tests/assistant.test.cjs",
+    "start": "python -m http.server 8765 --bind 127.0.0.1"
+  }
+}

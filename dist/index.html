@@ -1,0 +1,6047 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070b0f" />
+    <title>光的形状 · 干涉与衍射实验室</title>
+    <style>
+:root {
+  color-scheme: dark;
+  --bg: #070b0f;
+  --panel: #0e161d;
+  --panel-elevated: #141f29;
+  --panel-deep: #070d12;
+  --border: #1e2d39;
+  --border-strong: #324a5b;
+  --text: #eef4f7;
+  --muted: #94aab7;
+  --accent: #5ce6b8;
+  --accent-hover: #83f0cb;
+  --accent-soft: rgba(92, 230, 184, 0.12);
+  --accent-border: rgba(92, 230, 184, 0.38);
+  --accent-ink: #052219;
+  --amber: #f2b966;
+  --amber-soft: rgba(242, 185, 102, 0.12);
+  --amber-border: rgba(242, 185, 102, 0.4);
+  --focus: #a9f7dc;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family:
+    "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui,
+    -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel-elevated);
+  color: var(--text);
+  padding: 6px 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+button:hover:not(:disabled) {
+  background: #1a2936;
+  border-color: #4f6f84;
+}
+
+button:active:not(:disabled) {
+  background: #213443;
+}
+
+button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+canvas:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button.quiet {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+button.quiet:hover:not(:disabled) {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-strong);
+}
+
+button.quiet[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.icon-btn {
+  white-space: nowrap;
+}
+
+.btn-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  padding: 4px 6px;
+  min-height: 28px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+.text-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: #b7fae2;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+button,
+output,
+strong,
+.aperture-scale,
+.scale-pill,
+.source-row {
+  font-variant-numeric: tabular-nums;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Topbar */
+.topbar {
+  height: 48px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0a1117;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(
+    circle,
+    var(--accent) 0 2px,
+    transparent 3px 6px,
+    rgba(92, 230, 184, 0.35) 6.5px 7.5px,
+    transparent 8.5px
+  );
+}
+
+.brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand-text h1 {
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+}
+
+.brand-text p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.local-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.local-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.assistant-trigger {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.assistant-trigger:hover:not(:disabled) {
+  background: rgba(92, 230, 184, 0.2);
+  border-color: var(--accent);
+}
+
+.assistant-trigger[aria-expanded="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Workspace */
+.workspace {
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 12px 18px 18px;
+  display: grid;
+  grid-template-columns: 318px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Left Compact Console */
+.controls {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.exp-header.custom-expanded {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.aperture-stage {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  background: var(--panel-deep);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 3px;
+  transition: width 0.2s var(--ease), height 0.2s var(--ease);
+}
+
+.exp-header.custom-expanded .aperture-stage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 6px;
+}
+
+#apertureCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  touch-action: none;
+}
+
+.aperture-scale {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  color: var(--muted);
+  background: rgba(7, 13, 18, 0.85);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+  pointer-events: none;
+  display: none;
+}
+
+.exp-header.custom-expanded .aperture-scale {
+  display: block;
+}
+
+.exp-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dropdown-anchor {
+  position: relative;
+}
+
+.exp-select {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 11px;
+  background: var(--panel-elevated);
+  border-color: var(--border-strong);
+}
+
+.exp-select[aria-expanded="true"],
+.source-row[aria-expanded="true"],
+#displayToggle[aria-expanded="true"],
+#measureToggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.preset-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--panel);
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+  z-index: 25;
+}
+
+.preset-menu button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 7px 10px;
+  background: transparent;
+  border-color: transparent;
+}
+
+.preset-menu button:hover:not([aria-pressed="true"]) {
+  background: var(--panel-elevated);
+  border-color: var(--border);
+}
+
+.preset-menu button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.aperture-icon {
+  height: 14px;
+  width: 18px;
+  display: block;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.aperture-icon.single {
+  width: 3px;
+  margin: 0 7px;
+}
+
+.aperture-icon.double {
+  width: 12px;
+  margin: 0 3px;
+  background: linear-gradient(
+    90deg,
+    currentColor 0 3px,
+    transparent 3px 9px,
+    currentColor 9px
+  );
+}
+
+.aperture-icon.grating {
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.aperture-icon.circle {
+  width: 14px;
+  margin: 0 2px;
+  border-radius: 50%;
+}
+
+.source-row {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 12px;
+  background: var(--panel-deep);
+  border-color: var(--border-strong);
+  padding: 5px 10px;
+  min-height: 32px;
+}
+
+.source-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wave-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot, var(--accent));
+  flex-shrink: 0;
+}
+
+/* Source Drawer */
+.source-drawer {
+  background: var(--panel-deep);
+  border: 1px solid var(--accent-border);
+  border-radius: 11px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.wavelength-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wavelength-presets button {
+  padding: 4px;
+  font-size: 12px;
+  min-height: 30px;
+  background: var(--panel);
+  border-color: var(--border);
+  white-space: nowrap;
+}
+
+.wavelength-presets button[aria-pressed="true"],
+.wavelength-presets button.active-wave {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Draw Tools */
+.draw-tools {
+  background: var(--panel-deep);
+  border: 1px solid var(--accent-border);
+  border-radius: 11px;
+  padding: 11px 12px;
+}
+
+.tool-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.tool-row button {
+  padding: 5px 2px;
+  font-size: 12px;
+  min-height: 32px;
+}
+
+.tool-row button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Highlighted Primary Control */
+.primary-control {
+  background: linear-gradient(
+    180deg,
+    rgba(92, 230, 184, 0.06) 0%,
+    var(--panel-deep) 100%
+  );
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 13px 14px;
+}
+
+.primary-control .control-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.primary-control output {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.primary-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.control-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+output {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Custom Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: #223544;
+  border: 1px solid #30495b;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--panel-deep);
+  box-shadow: 0 0 0 1px var(--accent-border);
+  margin-top: -6px;
+  transition: transform 0.12s var(--ease);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: #223544;
+  border: 1px solid #30495b;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--panel-deep);
+}
+
+.spectrum-range::-webkit-slider-runnable-track {
+  border-color: transparent;
+  background: linear-gradient(
+    90deg,
+    #765cec,
+    #3984eb,
+    #36cdb4,
+    #83d84d,
+    #ead256,
+    #ed8264
+  ) !important;
+}
+
+.spectrum-range::-moz-range-track {
+  border-color: transparent;
+  background: linear-gradient(
+    90deg,
+    #765cec,
+    #3984eb,
+    #36cdb4,
+    #83d84d,
+    #ead256,
+    #ed8264
+  ) !important;
+}
+
+/* Secondary Parameters Drawer */
+.secondary-params {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-toggle {
+  width: 100%;
+  justify-content: space-between;
+  background: var(--panel-deep);
+  border-color: var(--border);
+  font-size: 12px;
+  padding: 7px 11px;
+}
+
+.drawer-summary {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.more-params-drawer {
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Key Result Card + Hover/Focus Formula Tooltip */
+.result-card {
+  background: linear-gradient(
+    180deg,
+    rgba(92, 230, 184, 0.08) 0%,
+    var(--panel-deep) 80%
+  );
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 13px 14px;
+  position: relative;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.formula-badge {
+  position: relative;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 1px 8px;
+  border-radius: 999px;
+  cursor: help;
+}
+
+.formula-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  background: #0c1720;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  padding: 7px 11px;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.15s var(--ease), transform 0.15s var(--ease);
+  z-index: 20;
+}
+
+.formula-badge:hover .formula-tooltip,
+.formula-badge:focus-visible .formula-tooltip,
+.result-card:focus-within .formula-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-value {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 4px 0 6px;
+  line-height: 1.12;
+  letter-spacing: -0.3px;
+}
+
+.result-sub {
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.result-sub strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.model-status {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.model-warning {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.console-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.console-footer button {
+  font-size: 12px;
+  min-height: 32px;
+}
+
+/* Right Observation Stage */
+.observation {
+  min-width: 0;
+}
+
+.view-panel {
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stage-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stage-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stage-title h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.scale-pill {
+  font-size: 12px;
+  color: var(--text);
+  background: var(--panel-deep);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.align-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.display-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 270px;
+  background: var(--panel);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  z-index: 25;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+.display-popover-actions {
+  display: flex;
+  justify-content: flex-start;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Optical Axis + Contextual Side Card */
+.stage-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+  gap: 18px;
+}
+
+.stage-main:has(.stage-side:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  justify-items: center;
+}
+
+.optical-axis-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(600px, max(360px, calc(100dvh - 285px)), 100%);
+}
+
+.screen-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #020507;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+#screenCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.screen-label {
+  position: absolute;
+  inset: 8px 10px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  font-size: 11px;
+  color: #d6e6ec;
+}
+
+.screen-label > span {
+  background: rgba(7, 11, 15, 0.72);
+  border: 1px solid rgba(50, 74, 91, 0.6);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.highlight-clear-pill {
+  pointer-events: auto;
+  min-height: 24px;
+  padding: 2px 8px;
+  font-size: 11px;
+  background: rgba(242, 185, 102, 0.16);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+
+.profile-wrap {
+  width: 100%;
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 0 4px;
+}
+
+.profile-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.profile-legend-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compare-pill {
+  font-size: 11px;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+#profileCanvas {
+  display: block;
+  width: 100%;
+  height: 120px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Contextual Stage Side (Measurement / Comparison) */
+.stage-side {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-card {
+  background: var(--panel-deep);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.side-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.diff-summary {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.comparison-thumb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#comparisonCanvas {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+}
+
+#comparisonDescription {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.probe-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.probe-grid p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 8px;
+  background: var(--panel);
+  border-radius: 6px;
+}
+
+.probe-intensity {
+  border: 1px solid var(--border);
+}
+
+.marks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-height: 220px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  text-align: right;
+}
+
+th,
+td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+tbody:empty::after {
+  content: "尚无测量记录";
+  display: table-cell;
+  padding: 10px;
+  color: var(--muted);
+}
+
+/* Dialog & Toast */
+dialog {
+  width: min(700px, calc(100vw - 32px));
+  max-height: 85vh;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+dialog::backdrop {
+  background: rgba(3, 6, 9, 0.78);
+}
+
+.dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.help-content h3 {
+  margin: 20px 0 8px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.help-content p,
+.help-content li {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #cbd8df;
+}
+
+.help-content p + p {
+  margin-top: 8px;
+}
+
+.formula {
+  padding: 14px;
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  text-align: center;
+  margin: 12px 0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.help-source {
+  margin-top: 20px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  background: #142c24;
+  color: #dffef0;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  z-index: 30;
+  max-width: calc(100vw - 30px);
+  font-size: 13px;
+}
+
+/* Fullscreen */
+.screen-wrap:fullscreen {
+  max-height: none;
+  max-width: none;
+  height: 100vh;
+  width: 100vw;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020507;
+}
+
+.screen-wrap:fullscreen #screenCanvas {
+  width: min(100vh, 100vw);
+  height: min(100vh, 100vw);
+}
+
+.exit-fullscreen {
+  display: none;
+}
+
+.screen-wrap:fullscreen .exit-fullscreen {
+  display: inline-flex;
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+}
+
+/* Large Desktop */
+@media (min-width: 1440px) {
+  .optical-axis-col {
+    width: min(680px, max(440px, calc(100dvh - 300px)), 100%);
+  }
+  #profileCanvas {
+    height: clamp(128px, 15dvh, 172px);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1120px) {
+  .workspace {
+    grid-template-columns: 290px minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+  }
+  .stage-main,
+  .stage-main:has(.stage-side:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage-side {
+    width: 100%;
+  }
+  .align-hint {
+    display: none;
+  }
+}
+
+/* Mobile (375px) */
+@media (max-width: 720px) {
+  .topbar {
+    position: static;
+    height: auto;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand-text p,
+  .local-status {
+    display: none;
+  }
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .header-actions button {
+    font-size: 12px;
+    padding: 6px 9px;
+    min-height: 36px;
+  }
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 12px;
+  }
+  .observation {
+    order: 1;
+    width: 100%;
+  }
+  .controls {
+    order: 2;
+    width: 100%;
+  }
+  .view-panel {
+    padding: 12px;
+  }
+  .stage-actions {
+    width: 100%;
+  }
+  .display-popover {
+    left: 0;
+    right: auto;
+    width: min(280px, calc(100vw - 44px));
+  }
+  .result-value {
+    font-size: 28px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+</style>
+    <style>
+.assistant {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: panelSlideIn 0.2s var(--ease);
+}
+
+@keyframes panelSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.assistant-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+}
+
+.assistant-heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.assistant-mode {
+  margin: 0 18px 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--panel-deep);
+  border: 1px solid var(--border-strong);
+}
+
+.mode-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assistant-mode span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.assistant-mode span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.assistant-mode p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.assistant-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  gap: 4px;
+}
+
+.assistant-tabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  min-height: 40px;
+  padding: 8px 4px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.assistant-tabs button:hover:not(:disabled) {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.assistant-tabs button[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.assistant-body {
+  padding: 16px 18px;
+}
+
+.context-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+.context-strip span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.context-strip strong {
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.assistant-intro {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.assistant button {
+  min-height: 40px;
+}
+
+.quick-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.quick-questions button {
+  font-size: 12px;
+  padding: 6px 11px;
+  min-height: 34px;
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.quick-questions button:hover:not(:disabled) {
+  background: rgba(92, 230, 184, 0.2);
+  border-color: var(--accent);
+}
+
+.conversation {
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 2px;
+  scroll-padding: 8px;
+}
+
+.conversation-empty {
+  color: var(--muted);
+  padding: 20px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.answer-card {
+  padding: 13px;
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+  animation: cardIn 0.18s var(--ease);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.answer-card h4 {
+  font-size: 13px;
+  margin: 0 0 6px;
+  color: var(--accent);
+}
+
+.answer-snapshot {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  line-height: 1.55;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.answer-text {
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.snapshot-details {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.snapshot-details summary {
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.snapshot-details p {
+  line-height: 1.7;
+  padding-top: 4px;
+}
+
+.answer-card .text-button {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.assistant form {
+  margin-top: 16px;
+}
+
+.assistant form.ask-composer-top {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.composer-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.voice-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.assistant .voice-btn {
+  min-height: 28px;
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+
+.assistant .voice-btn.listening {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.inline-plan-box {
+  margin-top: 10px;
+  padding: 10px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.inline-plan-diff {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.inline-plan-box button {
+  min-height: 34px;
+  font-size: 12px;
+}
+
+.challenge-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.score-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.level-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.assistant .level-bar button {
+  min-height: 34px;
+  padding: 5px 6px;
+  font-size: 12px;
+  background: var(--panel-deep);
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+
+.assistant .level-bar button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.assistant .level-bar button[data-done="true"]:not([aria-pressed="true"]) {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.challenge-nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.challenge-nav-actions .assistant-primary {
+  flex: 1;
+}
+
+.assessment-card {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(
+    180deg,
+    rgba(92, 230, 184, 0.12) 0%,
+    var(--panel-deep) 100%
+  );
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.assistant label,
+.assistant legend {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.assistant textarea,
+.assistant select {
+  font: inherit;
+  width: 100%;
+  min-height: 42px;
+  background: var(--panel-deep);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 10px 11px;
+  margin-top: 7px;
+}
+
+.assistant textarea {
+  resize: vertical;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.composer-actions span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: auto;
+}
+
+.assistant-primary,
+#sendQuestion {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.assistant-primary:hover:not(:disabled),
+#sendQuestion:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.assistant-wide {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.assistant .hint {
+  line-height: 1.65;
+  margin-top: 8px;
+}
+
+/* Operation Card & Diff */
+.operation-card,
+.challenge-card {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: var(--panel-deep);
+  animation: cardIn 0.18s var(--ease);
+}
+
+.step-kicker {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.operation-diff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.operation-diff .diff-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.operation-diff .diff-values {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.operation-details {
+  white-space: pre-line;
+  line-height: 1.7;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.feedback {
+  padding: 12px 14px;
+  margin-top: 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  animation: cardIn 0.18s var(--ease);
+}
+
+.feedback-error {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+/* Challenge Stepper & Radio Cards */
+.challenge-steps {
+  padding: 0;
+  margin: 14px 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.challenge-steps li {
+  border-top: 2px solid var(--border);
+  padding: 7px 6px 2px;
+  text-align: center;
+  border-radius: 0 0 6px 6px;
+}
+
+.challenge-steps [aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-soft);
+}
+
+.challenge-steps [data-done="true"] {
+  border-color: var(--accent-border);
+  color: var(--text);
+}
+
+.challenge-card h3 {
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.assistant fieldset {
+  border: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.assistant legend {
+  padding: 0 0 8px;
+  line-height: 1.6;
+}
+
+.assistant fieldset label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  background: var(--panel);
+  cursor: pointer;
+  transition:
+    border-color 0.15s var(--ease),
+    background-color 0.15s var(--ease);
+}
+
+.assistant fieldset label:hover {
+  border-color: #4f6f84;
+  background: var(--panel-elevated);
+}
+
+.assistant fieldset label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.assistant input[type="radio"] {
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.assistant-footer {
+  padding: 11px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--panel-deep);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Desktop 3-Column Docked Assistant */
+@media (min-width: 1280px) {
+  .assistant-open .workspace {
+    max-width: 1760px;
+    grid-template-columns: 286px minmax(0, 1fr) 348px;
+    padding: 12px 16px;
+    gap: 14px;
+  }
+  .assistant {
+    position: sticky;
+    top: 62px;
+    max-height: calc(100dvh - 76px);
+  }
+  .assistant-body {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .assistant-heading,
+  .assistant-mode,
+  .assistant-tabs,
+  .assistant-footer {
+    flex-shrink: 0;
+  }
+  .assistant-open .stage-main,
+  .assistant-open .stage-main:has(.stage-side:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assistant-open .stage-side {
+    width: 100%;
+  }
+  .assistant-open .optical-axis-col {
+    width: min(410px, max(320px, calc(100dvh - 285px)), 100%);
+  }
+}
+
+@media (min-width: 1640px) {
+  .assistant-open .workspace {
+    grid-template-columns: 304px minmax(0, 1fr) 368px;
+  }
+  .assistant-open .optical-axis-col {
+    width: min(470px, 100%);
+  }
+}
+
+/* Tablet: Keep Diffraction Screen at Top, Dock Assistant Below */
+@media (max-width: 1279px) {
+  .assistant {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    scroll-margin-top: 76px;
+  }
+  .conversation {
+    max-height: 300px;
+  }
+  .assistant-body {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .assistant {
+    order: 3;
+    scroll-margin-top: 110px;
+  }
+  .assistant-heading {
+    padding: 14px 16px 10px;
+  }
+  .assistant-mode {
+    margin: 0 16px 12px;
+  }
+  .assistant-body {
+    padding: 14px 16px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>光的形状</h1>
+          <p>干涉与衍射实验室</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="local-status" title="所有物理计算均在本地完成，输出为仿真数据">
+          <span id="calculationStatus" role="status">本地仿真</span>
+        </span>
+        <button
+          id="motionToggle"
+          class="quiet icon-btn"
+          type="button"
+          aria-pressed="false"
+          title="切换减弱动态效果"
+        >
+          <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 4.5v3.5l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span>减弱动效</span>
+        </button>
+        <button id="helpButton" class="quiet icon-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 7.2v4M8 5.1h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>模型说明</span>
+        </button>
+        <button id="exportButton" class="quiet icon-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 2.5v7.5M5 7.5L8 10.5l3-3M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>导出</span>
+        </button>
+        <button
+          id="assistantToggle"
+          class="assistant-trigger icon-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="assistantPanel"
+        >
+          <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 3.5h11v7.5h-6l-3 2.5V11h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+          </svg>
+          <span>实验助教</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="controls panel" aria-label="实验参数与光阑编辑">
+        <div class="exp-header">
+          <div class="aperture-stage" id="apertureStage">
+            <canvas
+              id="apertureCanvas"
+              width="512"
+              height="512"
+              tabindex="0"
+              role="img"
+              aria-label="光阑正视图。自由绘制时可使用鼠标或触控绘制，键盘方向键移动画笔，空格绘制。"
+            ></canvas>
+            <span class="aperture-scale">1.28 × 1.28 mm</span>
+          </div>
+
+          <div class="exp-meta">
+            <div class="dropdown-anchor">
+              <button
+                id="experimentMenuButton"
+                class="exp-select"
+                type="button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="experimentMenu"
+              >
+                <span id="experimentMenuLabel">圆孔衍射</span>
+                <span class="caret" aria-hidden="true">▾</span>
+              </button>
+              <div
+                id="experimentMenu"
+                class="preset-menu"
+                role="group"
+                aria-label="切换实验类型"
+                hidden
+              >
+                <button data-kind="circle" aria-pressed="true" type="button">
+                  <span class="aperture-icon circle" aria-hidden="true"></span>
+                  <span>圆孔衍射</span>
+                </button>
+                <button data-kind="single" aria-pressed="false" type="button">
+                  <span class="aperture-icon single" aria-hidden="true"></span>
+                  <span>单缝衍射</span>
+                </button>
+                <button data-kind="double" aria-pressed="false" type="button">
+                  <span class="aperture-icon double" aria-hidden="true"></span>
+                  <span>双缝干涉</span>
+                </button>
+                <button data-kind="grating" aria-pressed="false" type="button">
+                  <span class="aperture-icon grating" aria-hidden="true"></span>
+                  <span>多缝光栅</span>
+                </button>
+                <button data-kind="custom" aria-pressed="false" type="button">
+                  <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M11.5 2.5l2 2-7.5 7.5-2.5.5.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                  </svg>
+                  <span>自由绘制光阑</span>
+                </button>
+              </div>
+            </div>
+
+            <button
+              id="sourceToggle"
+              class="source-row"
+              type="button"
+              aria-expanded="false"
+              aria-controls="sourceDrawer"
+              title="点击展开或收起波长与屏距设置"
+            >
+              <span class="source-summary">
+                <span id="sourceWaveDot" class="wave-dot" style="--dot: #58e37b"></span>
+                <span id="sourceSummaryText">532 nm · 10.0 m</span>
+              </span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sourceDrawer" class="source-drawer" hidden>
+          <div class="drawer-head">
+            <span>光源与光路</span>
+            <button id="closeSourceDrawer" class="text-button" type="button">收起</button>
+          </div>
+          <div class="parameter">
+            <label class="control-label" for="wavelength"
+              >波长 λ <output id="wavelengthValue"></output></label
+            >
+            <input
+              id="wavelength"
+              class="spectrum-range"
+              type="range"
+              min="400"
+              max="700"
+              step="1"
+              value="532"
+            />
+          </div>
+          <div class="wavelength-presets" role="group" aria-label="常用波长">
+            <button data-wave="450" type="button">
+              <span class="wave-dot" style="--dot: #4ea1ff"></span>450 nm
+            </button>
+            <button data-wave="532" type="button">
+              <span class="wave-dot" style="--dot: #58e37b"></span>532 nm
+            </button>
+            <button data-wave="650" type="button">
+              <span class="wave-dot" style="--dot: #ff6e54"></span>650 nm
+            </button>
+          </div>
+          <div class="parameter">
+            <label class="control-label" for="distance"
+              >屏距 L <output id="distanceValue"></output></label
+            >
+            <input
+              id="distance"
+              type="range"
+              min="5"
+              max="30"
+              step="0.5"
+              value="10"
+            />
+          </div>
+        </div>
+
+        <div id="drawTools" class="draw-tools" hidden>
+          <div class="tool-row" role="group" aria-label="绘制工具">
+            <button id="drawButton" aria-pressed="true" type="button">画笔</button>
+            <button id="eraseButton" aria-pressed="false" type="button">橡皮</button>
+            <button id="undoButton" type="button">撤销</button>
+            <button id="clearButton" type="button">清空</button>
+          </div>
+          <div class="parameter">
+            <label class="control-label" for="brush"
+              >画笔直径 <output id="brushValue">0.06 mm</output></label
+            >
+            <input
+              id="brush"
+              type="range"
+              min="0.02"
+              max="0.20"
+              step="0.01"
+              value="0.06"
+            />
+          </div>
+          <p class="hint">白色区域透光；方向键移动画笔，空格绘制。</p>
+        </div>
+
+        <div id="primaryControl" class="primary-control">
+          <div class="parameter" data-for="circle" data-primary-for="circle">
+            <label class="control-label" for="diameter"
+              >孔径 D <output id="diameterValue"></output></label
+            >
+            <input
+              id="diameter"
+              type="range"
+              min="0.08"
+              max="0.70"
+              step="0.01"
+              value="0.32"
+            />
+          </div>
+          <div class="parameter" data-for="slit" data-primary-for="single">
+            <label class="control-label" for="width"
+              >缝宽 a <output id="widthValue"></output></label
+            >
+            <input
+              id="width"
+              type="range"
+              min="0.02"
+              max="0.16"
+              step="0.005"
+              value="0.08"
+            />
+          </div>
+          <div class="parameter" data-for="multiple" data-primary-for="double grating">
+            <label class="control-label" for="spacing"
+              >缝间距 d <output id="spacingValue"></output></label
+            >
+            <input
+              id="spacing"
+              type="range"
+              min="0.18"
+              max="0.50"
+              step="0.005"
+              value="0.30"
+            />
+          </div>
+          <p id="primaryHint" class="primary-hint">拖动改变孔径，观察中央亮斑大小变化</p>
+        </div>
+
+        <div class="secondary-params">
+          <button
+            id="moreParamsToggle"
+            class="drawer-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="moreParamsDrawer"
+          >
+            <span>更多光阑参数</span>
+            <span id="moreParamsSummary" class="drawer-summary">旋转 0°</span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="moreParamsDrawer" class="more-params-drawer" hidden>
+            <div class="parameter" data-for="grating">
+              <label class="control-label" for="count"
+                >狭缝数量 N <output id="countValue"></output></label
+              >
+              <input id="count" type="range" min="3" max="6" step="1" value="4" />
+            </div>
+            <div class="parameter" data-for="slit">
+              <label class="control-label" for="height"
+                >缝高 h <output id="heightValue"></output></label
+              >
+              <input
+                id="height"
+                type="range"
+                min="0.10"
+                max="0.70"
+                step="0.01"
+                value="0.48"
+              />
+            </div>
+            <div class="parameter">
+              <label class="control-label" for="rotation"
+                >旋转角度 <output id="rotationValue"></output></label
+              >
+              <input
+                id="rotation"
+                type="range"
+                min="-90"
+                max="90"
+                step="1"
+                value="0"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card" tabindex="0">
+          <div class="result-top">
+            <span id="theoryLabel">第一暗环半径</span>
+            <span class="formula-badge" tabindex="0" aria-describedby="theoryTooltip">
+              公式 ⓘ
+              <span id="theoryTooltip" class="formula-tooltip" role="tooltip">
+                <strong id="theoryFormula">r₁ ≈ 1.22 λL / D</strong>
+              </span>
+            </span>
+          </div>
+          <strong id="theoryValue" class="result-value">20.28 mm</strong>
+          <div class="result-sub">
+            <span>透光面积 <strong id="areaValue">0.0804 mm²</strong></span>
+            <span>N<sub>F</sub> <strong id="fresnelValue">0.0048</strong></span>
+          </div>
+          <small id="modelStatus" class="model-status"></small>
+          <p id="modelWarning" class="model-warning" hidden></p>
+        </div>
+
+        <div class="console-footer">
+          <button id="quickCustomButton" class="quiet" type="button">自由绘制 →</button>
+          <button id="resetButton" class="quiet" type="button">重置实验</button>
+        </div>
+      </aside>
+
+      <section class="observation" aria-label="衍射观察与测量">
+        <div class="panel view-panel">
+          <div class="stage-toolbar">
+            <div class="stage-title">
+              <h2 id="experimentTitle">圆孔衍射</h2>
+              <span id="screenScale" class="scale-pill">200 × 200 mm</span>
+              <span class="align-hint">水平坐标与截面曲线对齐</span>
+            </div>
+            <div class="stage-actions">
+              <button id="compareButton" class="icon-btn" type="button">
+                <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="2.5" y="3" width="5" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.3" />
+                  <rect x="8.5" y="3" width="5" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 1.5" />
+                </svg>
+                <span>保存对照</span>
+              </button>
+              <button
+                id="measureToggle"
+                class="icon-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="measurePanel"
+              >
+                <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2.5 11.5l9-9 2 2-9 9H2.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                </svg>
+                <span id="measureButtonLabel">测量</span>
+              </button>
+              <div class="dropdown-anchor">
+                <button
+                  id="displayToggle"
+                  class="icon-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="displayDrawer"
+                >
+                  <span>显示设置</span>
+                  <span class="caret" aria-hidden="true">▾</span>
+                </button>
+                <div id="displayDrawer" class="display-popover" hidden>
+                  <div class="drawer-head">
+                    <span>显示设置</span>
+                    <button id="closeDisplayDrawer" class="text-button" type="button">收起</button>
+                  </div>
+                  <div class="parameter">
+                    <label class="control-label" for="fieldWidth"
+                      >视野宽度 <output id="fieldWidthValue"></output></label
+                    >
+                    <input
+                      id="fieldWidth"
+                      type="range"
+                      min="80"
+                      max="480"
+                      step="10"
+                      value="200"
+                    />
+                  </div>
+                  <div class="parameter">
+                    <label class="control-label" for="gain"
+                      >显示增益 <output id="gainValue"></output></label
+                    >
+                    <input
+                      id="gain"
+                      type="range"
+                      min="0"
+                      max="5"
+                      step="0.1"
+                      value="3"
+                    />
+                  </div>
+                  <label class="checkbox">
+                    <input id="gridToggle" type="checkbox" checked />
+                    <span>坐标与截面线</span>
+                  </label>
+                  <div class="display-popover-actions">
+                    <button id="centerSliceButton" class="text-button" type="button">
+                      截面回到中心
+                    </button>
+                  </div>
+                  <p class="hint">增益仅影响画面亮度，探针与导出始终为线性光强。</p>
+                </div>
+              </div>
+              <button id="fullscreenButton" class="quiet icon-btn" type="button">
+                <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>全屏</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-main">
+            <div class="optical-axis-col">
+              <div class="screen-wrap" id="screenWrap">
+                <button id="exitFullscreenButton" class="exit-fullscreen" type="button">
+                  退出全屏
+                </button>
+                <canvas
+                  id="screenCanvas"
+                  width="720"
+                  height="720"
+                  tabindex="0"
+                  role="img"
+                  aria-label="二维衍射光强分布。点击设置截面和测量位置，使用方向键微调测量探针。"
+                ></canvas>
+                <div class="screen-label">
+                  <span id="screenMode">计算光强</span>
+                  <button id="clearHighlightButton" class="highlight-clear-pill" type="button" hidden>
+                    清除助教标注 ×
+                  </button>
+                </div>
+              </div>
+
+              <div class="profile-wrap">
+                <div class="profile-meta">
+                  <span id="sliceLabel">水平截面 y = 0.00 mm</span>
+                  <div class="profile-legend-actions">
+                    <span id="compareLegend" class="compare-pill" hidden>虚线为保存的对照</span>
+                    <button id="removeCompareButton" class="text-button" type="button" hidden>
+                      移除对照
+                    </button>
+                  </div>
+                </div>
+                <canvas
+                  id="profileCanvas"
+                  width="1200"
+                  height="240"
+                  tabindex="0"
+                  role="img"
+                  aria-label="线性相对光强与屏幕位置曲线。点击选择测量位置，方向键微调。"
+                ></canvas>
+              </div>
+            </div>
+
+            <div id="stageSide" class="stage-side" hidden>
+              <div id="comparisonPreview" class="side-card" hidden>
+                <div class="side-card-head">
+                  <span class="step-kicker">对照基准 · 前后对比</span>
+                </div>
+                <p id="comparisonDiffSummary" class="diff-summary"></p>
+                <div class="comparison-thumb-row">
+                  <canvas
+                    id="comparisonCanvas"
+                    width="160"
+                    height="160"
+                    role="img"
+                    aria-label="保存实验的衍射图案"
+                  ></canvas>
+                  <p id="comparisonDescription"></p>
+                </div>
+              </div>
+
+              <div id="measurePanel" class="side-card" hidden>
+                <div class="side-card-head">
+                  <h3>测量探针与记录</h3>
+                  <button id="closeMeasurePanel" class="text-button" type="button">收起</button>
+                </div>
+                <div class="probe-grid">
+                  <p><span>x</span><output id="probeX">0.00 mm</output></p>
+                  <p><span>y</span><output id="probeY">0.00 mm</output></p>
+                  <p class="probe-intensity">
+                    <span>I / I(0)</span><output id="probeI">1.0000</output>
+                  </p>
+                </div>
+                <button id="markButton" class="assistant-primary" type="button">记录此位置</button>
+                <p class="hint">点击光屏或曲线移动探针，方向键微调。</p>
+                <div class="marks-header">
+                  <span id="measurementSummary">记录两个位置，测量它们的水平间距。</span>
+                  <button id="clearMarksButton" class="text-button" type="button">清除</button>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>标记</th>
+                        <th>x / mm</th>
+                        <th>y / mm</th>
+                        <th>I / I(0)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="measurementRows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside
+        id="assistantPanel"
+        class="assistant panel"
+        aria-labelledby="assistantTitle"
+        hidden
+      >
+        <div class="assistant-heading">
+          <div>
+            <p class="eyebrow">观察 · 对照 · 探究</p>
+            <h2 id="assistantTitle">实验助教</h2>
+          </div>
+          <button
+            id="closeAssistant"
+            class="quiet"
+            type="button"
+            aria-label="收起实验助教"
+          >
+            收起
+          </button>
+        </div>
+        <div class="assistant-mode">
+          <div class="mode-badge-row">
+            <span id="assistantMode">本地物理问答引擎 · 预留大模型接口</span>
+          </div>
+          <p id="assistantModeHint">结合实时实验快照回答提问，支持对话调参与三关评估。</p>
+        </div>
+        <div class="assistant-tabs" role="tablist" aria-label="助教功能">
+          <button
+            id="tabAsk"
+            role="tab"
+            type="button"
+            aria-selected="true"
+            aria-controls="paneAsk"
+            data-assistant-tab="ask"
+          >
+            实验问答
+          </button>
+          <button
+            id="tabCompare"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="paneCompare"
+            tabindex="-1"
+            data-assistant-tab="compare"
+          >
+            对照实验
+          </button>
+          <button
+            id="tabChallenge"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="paneChallenge"
+            tabindex="-1"
+            data-assistant-tab="challenge"
+          >
+            预测挑战
+          </button>
+        </div>
+        <div class="assistant-body">
+          <div class="context-strip">
+            <span>当前实验快照</span>
+            <strong id="assistantContext">等待物理计算…</strong>
+          </div>
+
+          <section id="paneAsk" role="tabpanel" aria-labelledby="tabAsk">
+            <form id="assistantForm" class="ask-composer-top">
+              <div class="composer-label-row">
+                <label for="assistantInput">向实验助教提问或发指令</label>
+                <div class="voice-controls">
+                  <button
+                    id="voiceInputBtn"
+                    class="quiet voice-btn"
+                    type="button"
+                    hidden
+                    title="使用浏览器原生语音识别提问"
+                  >
+                    <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="6" y="2" width="4" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M3.5 7.5a4.5 4.5 0 009 0M8 12v2M5.5 14h5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                    <span id="voiceInputLabel">语音提问</span>
+                  </button>
+                  <button
+                    id="voiceSpeakToggle"
+                    class="quiet voice-btn"
+                    type="button"
+                    aria-pressed="false"
+                    hidden
+                    title="自动朗读助教回复"
+                  >
+                    <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M2.5 6h2.8l3.2-2.5v9L5.3 10H2.5zM11 5.5a3.5 3.5 0 010 5M12.8 3.8a5.8 5.8 0 010 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>播报</span>
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="assistantInput"
+                rows="2"
+                maxlength="600"
+                placeholder="例如：为什么孔越小光斑越大？或输入“把孔径调到 0.5 mm”"
+              ></textarea>
+              <div class="composer-actions">
+                <span>支持自然语言提问与对话调参</span>
+                <button id="cancelAnswer" type="button" hidden>停止</button>
+                <button id="sendQuestion" type="submit">发送</button>
+              </div>
+            </form>
+            <div class="quick-questions">
+              <button data-question="explain" type="button">解释当前图案</button>
+              <button data-question="change" type="button">分析刚才的变化</button>
+              <button data-question="measure" type="button">检查我的测量</button>
+            </div>
+            <div
+              id="assistantConversation"
+              class="conversation"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions text"
+            >
+              <p class="conversation-empty">
+                直接输入或语音提问，或点上方快捷问题。最新回答将显示在顶部。
+              </p>
+            </div>
+          </section>
+
+          <section
+            id="paneCompare"
+            role="tabpanel"
+            aria-labelledby="tabCompare"
+            hidden
+          >
+            <h3>一句想法，一次对照</h3>
+            <p class="assistant-intro">
+              选择一条示例指令，先查看操作卡，再运行。
+            </p>
+            <label for="comparisonIntent">实验指令</label>
+            <select id="comparisonIntent">
+              <option value="diameter">圆孔直径加倍，比较前后光斑</option>
+              <option value="spacing">双缝间距减半，比较条纹间距</option>
+              <option value="wavelength">将绿光换成红光，比较图案尺寸</option>
+            </select>
+            <button id="prepareComparison" class="assistant-wide" type="button">
+              生成操作卡
+            </button>
+            <p class="hint">当前使用预设指令；自由语言解析接口已预留。</p>
+            <div id="operationCard" class="operation-card" hidden>
+              <span class="step-kicker">待执行 · 参数预览</span>
+              <h3 id="operationTitle"></h3>
+              <div id="operationDiff" class="operation-diff" hidden></div>
+              <div id="operationDetails" class="operation-details"></div>
+              <p class="hint">
+                运行后保存基准曲线，回到中心截面，清除旧测点并替换现有对照。
+              </p>
+              <button
+                id="runComparison"
+                class="assistant-primary assistant-wide"
+                type="button"
+              >
+                运行对照实验
+              </button>
+            </div>
+            <div
+              id="comparisonFeedback"
+              class="feedback"
+              role="status"
+              hidden
+            ></div>
+          </section>
+
+          <section
+            id="paneChallenge"
+            role="tabpanel"
+            aria-labelledby="tabChallenge"
+            hidden
+          >
+            <div class="challenge-head-row">
+              <h3>先预测，再揭晓</h3>
+              <span id="challengeScore" class="score-pill">已通过 0 / 3</span>
+            </div>
+            <p class="assistant-intro">完成三关阶梯实验，检验衍射与干涉核心规律。</p>
+            <div id="challengeLevels" class="level-bar" role="group" aria-label="挑战关卡">
+              <button type="button" data-level="0" aria-pressed="true">01 圆孔</button>
+              <button type="button" data-level="1" aria-pressed="false">02 双缝</button>
+              <button type="button" data-level="2" aria-pressed="false">03 波长</button>
+            </div>
+            <ol class="challenge-steps" aria-label="挑战进度">
+              <li id="stepPredict" aria-current="step">1 预测</li>
+              <li id="stepExperiment">2 实验</li>
+              <li id="stepReflect">3 解释</li>
+            </ol>
+            <div class="challenge-card">
+              <p id="challengeKicker" class="step-kicker">任务 01 / 03 · 圆孔衍射</p>
+              <h3 id="challengePrompt">
+                保持波长和屏距不变，将孔径从 0.32 mm 增大到 0.64
+                mm，第一暗环半径如何变化？
+              </h3>
+              <p id="challengeHint" class="hint">
+                独立预设：圆孔 · 532 nm · 10 m。运行时自动切换到此基准。
+              </p>
+              <fieldset id="predictionChoices">
+                <legend>你的预测</legend>
+                <label>
+                  <input type="radio" name="prediction" value="smaller" />
+                  <span>缩小为一半</span>
+                </label>
+                <label>
+                  <input type="radio" name="prediction" value="larger" />
+                  <span>增大为两倍</span>
+                </label>
+                <label>
+                  <input type="radio" name="prediction" value="same" />
+                  <span>保持不变</span>
+                </label>
+              </fieldset>
+              <button
+                id="runChallenge"
+                class="assistant-primary assistant-wide"
+                type="button"
+                disabled
+              >
+                提交预测并运行
+              </button>
+            </div>
+            <div
+              id="challengeResult"
+              class="feedback"
+              role="status"
+              hidden
+            ></div>
+            <form id="reflectionForm" hidden>
+              <fieldset id="reasonChoices">
+                <legend id="reasonLegend">追问：哪个关系解释了刚才的现象？</legend>
+                <label>
+                  <input type="radio" name="reason" value="inverse" />
+                  <span>r₁ 与 λL / D 成正比</span>
+                </label>
+                <label>
+                  <input type="radio" name="reason" value="direct" />
+                  <span>r₁ 与孔径 D 成正比</span>
+                </label>
+                <label>
+                  <input type="radio" name="reason" value="gain" />
+                  <span>显示增益改变了暗环位置</span>
+                </label>
+              </fieldset>
+              <button id="checkReason" class="assistant-wide" type="submit" disabled>
+                提交解释
+              </button>
+            </form>
+            <div
+              id="reflectionFeedback"
+              class="feedback"
+              role="status"
+              hidden
+            ></div>
+            <div class="challenge-nav-actions">
+              <button id="nextChallenge" class="assistant-primary" type="button" hidden>
+                进入下一关 →
+              </button>
+              <button id="restartChallenge" class="text-button" type="button" hidden>
+                重做本关
+              </button>
+            </div>
+            <div
+              id="assessmentSummary"
+              class="assessment-card"
+              role="status"
+              hidden
+            ></div>
+          </section>
+        </div>
+        <div class="assistant-footer">
+          物理计算在本机完成 · 所有数据均为仿真
+        </div>
+      </aside>
+    </main>
+
+    <dialog id="helpDialog">
+      <div class="dialog-heading">
+        <h2>模型与实验说明</h2>
+        <button id="closeHelpButton" type="button">关闭</button>
+      </div>
+      <div class="help-content">
+        <h3>从光阑到光屏</h3>
+        <p>
+          均匀的单色相干平面波通过光阑。夫琅禾费远场模型把光阑上的复振幅做傅里叶变换，取模平方得到观察屏的光强。
+        </p>
+        <div class="formula">I(x, y) ∝ |ℱ{t}(x / λL, y / λL)|²</div>
+        <p>
+          标准光阑使用解析表达式。自由绘制使用 256 × 256 光阑网格、1024 × 1024
+          零填充 FFT，像素宽度为 5 μm。全部数据均为仿真结果。
+        </p>
+        <p>
+          自由光阑的数值光屏采用包含原点的 513 × 513
+          网格，探针通过双线性插值读取。标准光阑的探针数值由解析式直接计算。
+        </p>
+        <h3>适用条件</h3>
+        <p>
+          采用标量、傍轴和远场近似。菲涅耳数 N<sub>F</sub> = r² / (λL)，r
+          为光阑相对原点的最远透光点半径。界面以 N<sub>F</sub> ≤ 0.1
+          作为保守的教学提示阈值。较大数值时应增大屏距，或缩小光阑。
+        </p>
+        <p>
+          光阑图和光屏图分别按各自标尺显示。自由绘制的最小可分辨结构受 5 μm
+          网格限制。显示波长颜色是屏幕近似呈色。
+        </p>
+        <h3>测量与对照</h3>
+        <p>
+          点击光屏选择水平截面，再在曲线上定位峰或谷。记录两个位置后查看水平间距。方向键微调探针，Shift
+          加方向键可加快移动。更改实验参数后，测量记录自动清空。
+        </p>
+        <p>
+          “保存对照”保留当前图案、参数和截面曲线。随后修改一个参数，观察两条曲线的差别。虚线坐标保持保存时的毫米尺度。
+        </p>
+        <h3>显示与归一化</h3>
+        <p>
+          图像和曲线显示 I / I(0)，I(0)
+          是当前光阑的中央方向光强。不同光阑的归一化峰值可相同，透光面积单独显示。增益使用对数映射，便于观察弱旁瓣，测量和导出的数据始终采用线性值。
+        </p>
+        <h3>建议实验</h3>
+        <ol>
+          <li>双缝实验中固定波长、屏距和缝宽，将缝间距加倍，测量条纹间距。</li>
+          <li>圆孔实验中将孔径加倍，对照第一暗环半径。</li>
+          <li>保存矩形单缝的图案后旋转 45°，观察衍射方向。</li>
+          <li>切换自由绘制，增加透光区域并比较图案变化。</li>
+        </ol>
+        <p class="help-source">
+          物理参考依据
+          <a
+            href="https://interactivetextbooks.tudelft.nl/interactive-optics/content/Chap6_Diffraction/DiffractiveOptics_2022_01Clean.html"
+            target="_blank"
+            rel="noreferrer"
+            >TU Delft · Scalar Diffraction Optics</a
+          >
+        </p>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script>
+(function (root) {
+  "use strict";
+
+  // This self-contained factory is shared by Node validation and the browser worker.
+  function createOptics() {
+    const MASK_SIZE = 256;
+    const APERTURE_SPAN_MM = 1.28;
+    const FFT_SIZE = 1024;
+    const PI = Math.PI;
+
+    function sinc(value) {
+      return Math.abs(value) < 1e-9 ? 1 : Math.sin(value) / value;
+    }
+
+    // Rational approximation to J1, from the standard Numerical Recipes coefficients.
+    function besselJ1(value) {
+      const x = Math.abs(value);
+      let answer;
+      if (x < 8) {
+        const y = x * x;
+        const numerator =
+          x *
+          (72362614232 +
+            y *
+              (-7895059235 +
+                y *
+                  (242396853.1 +
+                    y * (-2972611.439 + y * (15704.4826 + y * -30.16036606)))));
+        const denominator =
+          144725228442 +
+          y *
+            (2300535178 +
+              y * (18583304.74 + y * (99447.43394 + y * (376.9991397 + y))));
+        answer = numerator / denominator;
+      } else {
+        const z = 8 / x;
+        const y = z * z;
+        const phase = x - 2.356194491;
+        const first =
+          1 +
+          y *
+            (0.00183105 +
+              y *
+                (-0.00003516396496 +
+                  y * (0.000002457520174 + y * -0.000000240337019)));
+        const second =
+          0.04687499995 +
+          y *
+            (-0.0002002690873 +
+              y *
+                (0.000008449199096 +
+                  y * (-0.00000088228987 + y * 0.000000105787412)));
+        answer =
+          Math.sqrt(0.636619772 / x) *
+          (Math.cos(phase) * first - z * Math.sin(phase) * second);
+      }
+      return value < 0 ? -answer : answer;
+    }
+
+    function slitCount(parameters) {
+      if (parameters.kind === "double") return 2;
+      if (parameters.kind === "grating") return parameters.count;
+      return 1;
+    }
+
+    function rotatedCoordinates(x, y, angleDegrees) {
+      const angle = (angleDegrees * PI) / 180;
+      return [
+        x * Math.cos(angle) + y * Math.sin(angle),
+        -x * Math.sin(angle) + y * Math.cos(angle),
+      ];
+    }
+
+    function apertureContains(parameters, x, y) {
+      const point = rotatedCoordinates(x, y, parameters.rotation);
+      if (parameters.kind === "circle") {
+        return Math.hypot(point[0], point[1]) <= parameters.diameter / 2;
+      }
+      if (Math.abs(point[1]) > parameters.height / 2) return false;
+      const count = slitCount(parameters);
+      for (let index = 0; index < count; index++) {
+        const center = (index - (count - 1) / 2) * parameters.spacing;
+        if (Math.abs(point[0] - center) <= parameters.width / 2) return true;
+      }
+      return false;
+    }
+
+    function generateMask(parameters, size = MASK_SIZE, samples = 2) {
+      const mask = new Float32Array(size * size);
+      const step = APERTURE_SPAN_MM / size;
+      for (let row = 0; row < size; row++) {
+        for (let column = 0; column < size; column++) {
+          let coverage = 0;
+          for (let sy = 0; sy < samples; sy++) {
+            for (let sx = 0; sx < samples; sx++) {
+              const x = (column + (sx + 0.5) / samples - size / 2) * step;
+              const y = (size / 2 - row - (sy + 0.5) / samples) * step;
+              coverage += Number(apertureContains(parameters, x, y));
+            }
+          }
+          mask[row * size + column] = coverage / (samples * samples);
+        }
+      }
+      return mask;
+    }
+
+    function analyticIntensity(parameters, screenXmm, screenYmm) {
+      const point = rotatedCoordinates(
+        screenXmm,
+        screenYmm,
+        parameters.rotation,
+      );
+      // lambda [nm] * L [m] * 1e-3 gives lambda*L in mm^2.
+      const scale = parameters.wavelength * parameters.distance * 1e-3;
+      if (parameters.kind === "circle") {
+        const argument =
+          (PI * parameters.diameter * Math.hypot(point[0], point[1])) / scale;
+        const amplitude =
+          Math.abs(argument) < 1e-7 ? 1 : (2 * besselJ1(argument)) / argument;
+        return amplitude * amplitude;
+      }
+      let amplitude =
+        sinc((PI * parameters.width * point[0]) / scale) *
+        sinc((PI * parameters.height * point[1]) / scale);
+      const count = slitCount(parameters);
+      const phase = (PI * parameters.spacing * point[0]) / scale;
+      let interference = 0;
+      for (let index = 0; index < count; index++) {
+        interference += Math.cos(2 * (index - (count - 1) / 2) * phase);
+      }
+      amplitude *= interference / count;
+      return amplitude * amplitude;
+    }
+
+    function fftLine(real, imaginary, start, stride, size) {
+      for (let index = 1, reversed = 0; index < size; index++) {
+        let bit = size >> 1;
+        for (; reversed & bit; bit >>= 1) reversed ^= bit;
+        reversed ^= bit;
+        if (index < reversed) {
+          const a = start + index * stride;
+          const b = start + reversed * stride;
+          [real[a], real[b]] = [real[b], real[a]];
+          [imaginary[a], imaginary[b]] = [imaginary[b], imaginary[a]];
+        }
+      }
+      for (let length = 2; length <= size; length *= 2) {
+        const angle = (-2 * PI) / length;
+        const stepReal = Math.cos(angle);
+        const stepImaginary = Math.sin(angle);
+        for (let block = 0; block < size; block += length) {
+          let twiddleReal = 1;
+          let twiddleImaginary = 0;
+          for (let offset = 0; offset < length / 2; offset++) {
+            const a = start + (block + offset) * stride;
+            const b = a + (length / 2) * stride;
+            const productReal =
+              real[b] * twiddleReal - imaginary[b] * twiddleImaginary;
+            const productImaginary =
+              real[b] * twiddleImaginary + imaginary[b] * twiddleReal;
+            real[b] = real[a] - productReal;
+            imaginary[b] = imaginary[a] - productImaginary;
+            real[a] += productReal;
+            imaginary[a] += productImaginary;
+            const nextReal =
+              twiddleReal * stepReal - twiddleImaginary * stepImaginary;
+            twiddleImaginary =
+              twiddleReal * stepImaginary + twiddleImaginary * stepReal;
+            twiddleReal = nextReal;
+          }
+        }
+      }
+    }
+
+    function fftAperture(mask, maskSize = MASK_SIZE, fftSize = FFT_SIZE) {
+      const real = new Float64Array(fftSize * fftSize);
+      const imaginary = new Float64Array(real.length);
+      const offset = (fftSize - maskSize) / 2;
+      let sum = 0;
+      let squaredSum = 0;
+      for (let y = 0; y < maskSize; y++) {
+        for (let x = 0; x < maskSize; x++) {
+          const value = mask[y * maskSize + x];
+          real[(y + offset) * fftSize + x + offset] = value;
+          sum += value;
+          squaredSum += value * value;
+        }
+      }
+      for (let row = 0; row < fftSize; row++)
+        fftLine(real, imaginary, row * fftSize, 1, fftSize);
+      for (let column = 0; column < fftSize; column++)
+        fftLine(real, imaginary, column, fftSize, fftSize);
+      const intensity = new Float64Array(real.length);
+      let spectralEnergy = 0;
+      for (let index = 0; index < real.length; index++) {
+        const raw =
+          real[index] * real[index] + imaginary[index] * imaginary[index];
+        spectralEnergy += raw;
+        intensity[index] = sum ? raw / (sum * sum) : 0;
+      }
+      return {
+        intensity,
+        size: fftSize,
+        maskSize,
+        area: sum * Math.pow(APERTURE_SPAN_MM / maskSize, 2),
+        inputEnergy: squaredSum,
+        spectralEnergy: spectralEnergy / (fftSize * fftSize),
+      };
+    }
+
+    function sampleSpectrum(spectrum, parameters, screenXmm, screenYmm) {
+      const point = rotatedCoordinates(
+        screenXmm,
+        screenYmm,
+        parameters.rotation,
+      );
+      const scale = parameters.wavelength * parameters.distance * 1e-3;
+      const step = APERTURE_SPAN_MM / spectrum.maskSize;
+      const fx = (point[0] / scale) * step;
+      const fy = (-point[1] / scale) * step;
+      if (Math.abs(fx) >= 0.5 || Math.abs(fy) >= 0.5) return 0;
+      const size = spectrum.size;
+      const x = (fx * size + size) % size;
+      const y = (fy * size + size) % size;
+      const x0 = Math.floor(x);
+      const y0 = Math.floor(y);
+      const x1 = (x0 + 1) % size;
+      const y1 = (y0 + 1) % size;
+      const tx = x - x0;
+      const ty = y - y0;
+      const values = spectrum.intensity;
+      return (
+        (values[y0 * size + x0] * (1 - tx) + values[y0 * size + x1] * tx) *
+          (1 - ty) +
+        (values[y1 * size + x0] * (1 - tx) + values[y1 * size + x1] * tx) * ty
+      );
+    }
+
+    function apertureMetrics(parameters, customMask) {
+      let area;
+      let radius;
+      if (parameters.kind === "custom") {
+        let sum = 0;
+        radius = 0;
+        for (let index = 0; index < customMask.length; index++) {
+          sum += customMask[index];
+          if (customMask[index] > 0) {
+            const x =
+              (((index % MASK_SIZE) + 0.5 - MASK_SIZE / 2) * APERTURE_SPAN_MM) /
+              MASK_SIZE;
+            const y =
+              ((Math.floor(index / MASK_SIZE) + 0.5 - MASK_SIZE / 2) *
+                APERTURE_SPAN_MM) /
+              MASK_SIZE;
+            radius = Math.max(radius, Math.hypot(x, y));
+          }
+        }
+        area = sum * Math.pow(APERTURE_SPAN_MM / MASK_SIZE, 2);
+      } else if (parameters.kind === "circle") {
+        area = PI * Math.pow(parameters.diameter / 2, 2);
+        radius = parameters.diameter / 2;
+      } else {
+        const extent =
+          (slitCount(parameters) - 1) * parameters.spacing + parameters.width;
+        area = slitCount(parameters) * parameters.width * parameters.height;
+        radius = Math.hypot(extent / 2, parameters.height / 2);
+      }
+      const fresnelNumber =
+        (radius * radius) /
+        (parameters.wavelength * parameters.distance * 1e-3);
+      return { area, radius, fresnelNumber };
+    }
+
+    function renderField(parameters, customMask, size = 512, existingSpectrum) {
+      const spectrum =
+        parameters.kind === "custom"
+          ? existingSpectrum || fftAperture(customMask)
+          : null;
+      const evaluate = spectrum
+        ? (x, y) => sampleSpectrum(spectrum, parameters, x, y)
+        : (x, y) => analyticIntensity(parameters, x, y);
+      const field = new Float32Array(size * size);
+      const profile = new Float64Array(size + 1);
+      for (let row = 0; row < size; row++) {
+        const y = (0.5 - (row + 0.5) / size) * parameters.fieldWidth;
+        for (let column = 0; column < size; column++) {
+          const x = ((column + 0.5) / size - 0.5) * parameters.fieldWidth;
+          field[row * size + column] = evaluate(x, y);
+        }
+      }
+      for (let index = 0; index <= size; index++) {
+        const x = (index / size - 0.5) * parameters.fieldWidth;
+        profile[index] = evaluate(x, parameters.sliceY || 0);
+      }
+      return {
+        field,
+        profile,
+        size,
+        metrics: apertureMetrics(parameters, customMask),
+        spectrum,
+      };
+    }
+
+    return {
+      MASK_SIZE,
+      APERTURE_SPAN_MM,
+      FFT_SIZE,
+      sinc,
+      besselJ1,
+      analyticIntensity,
+      generateMask,
+      fftAperture,
+      sampleSpectrum,
+      apertureMetrics,
+      renderField,
+    };
+  }
+
+  root.createOptics = createOptics;
+  root.Optics = createOptics();
+  if (typeof module !== "undefined" && module.exports)
+    module.exports = root.Optics;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+    <script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const defaults = {
+    kind: "circle",
+    width: 0.08,
+    spacing: 0.3,
+    count: 4,
+    height: 0.48,
+    diameter: 0.32,
+    rotation: 0,
+    wavelength: 532,
+    distance: 10,
+    fieldWidth: 200,
+    gain: 3,
+    sliceY: 0,
+  };
+  const names = {
+    single: "单缝衍射",
+    double: "双缝干涉",
+    grating: "多缝光栅",
+    circle: "圆孔衍射",
+    custom: "自由光阑",
+  };
+  const parameters = { ...defaults };
+  const parameterNames = Object.keys(defaults).filter((key) => $(key));
+  let customMask = Optics.generateMask(defaults);
+  let customRevision = 0;
+  let result = null;
+  let computedParameters = { ...parameters };
+  let comparison = null;
+  let marks = [];
+  let probe = { x: 0, y: 0 };
+  let erase = false;
+  let drawing = false;
+  let previousPoint = null;
+  let undoStack = [];
+  let requestSequence = 0;
+  let activeRequest = 0;
+  let queuedRequest = null;
+  let drawingTimer;
+  let toastTimer;
+  let worker;
+  let assistantHighlight = null;
+  let completedRevision = 0;
+  let assistantLocked = false;
+  const keyboardPen = { x: 128, y: 128 };
+  const apertureCanvas = $("apertureCanvas");
+  const screenCanvas = $("screenCanvas");
+  const profileCanvas = $("profileCanvas");
+  const fieldImage = document.createElement("canvas");
+  fieldImage.width = 512;
+  fieldImage.height = 512;
+
+  const workerProgram = `
+    const Optics = (${createOptics.toString()})();
+    let cachedSpectrum = null;
+    let cachedRevision = -1;
+    self.onmessage = ({ data }) => {
+      try {
+        const started = performance.now();
+        if (data.parameters.kind === 'custom' && data.revision !== cachedRevision) {
+          cachedSpectrum = Optics.fftAperture(data.mask);
+          cachedRevision = data.revision;
+        }
+        const result = Optics.renderField(data.parameters, data.mask, 513, cachedSpectrum);
+        const response = { id: data.id, parameters: data.parameters, field: result.field,
+          profile: result.profile, metrics: result.metrics, size: result.size,
+          milliseconds: performance.now() - started };
+        self.postMessage(response, [response.field.buffer, response.profile.buffer]);
+      } catch (error) {
+        self.postMessage({ id: data.id, error: error.message });
+      }
+    };
+  `;
+
+  function toast(message) {
+    $("toast").textContent = message;
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      $("toast").hidden = true;
+    }, 3200);
+  }
+
+  function createWorker() {
+    try {
+      const url = URL.createObjectURL(
+        new Blob([workerProgram], { type: "text/javascript" }),
+      );
+      worker = new Worker(url);
+      URL.revokeObjectURL(url);
+      worker.onmessage = ({ data }) => {
+        activeRequest = 0;
+        if (data.id === requestSequence) receiveCalculation(data);
+        if (queuedRequest) dispatchCalculation();
+      };
+      worker.onerror = () => {
+        worker.terminate();
+        worker = null;
+        activeRequest = 0;
+        toast("已切换到兼容计算模式");
+        scheduleCalculation(false);
+      };
+    } catch (error) {
+      worker = null;
+    }
+  }
+
+  function dispatchCalculation() {
+    const request = queuedRequest;
+    queuedRequest = null;
+    activeRequest = request.id;
+    if (worker) {
+      worker.postMessage(request);
+      return;
+    }
+    setTimeout(() => {
+      try {
+        const started = performance.now();
+        const calculated = Optics.renderField(
+          request.parameters,
+          request.mask,
+          513,
+        );
+        receiveCalculation({
+          ...calculated,
+          parameters: request.parameters,
+          id: request.id,
+          milliseconds: performance.now() - started,
+        });
+      } catch (error) {
+        receiveCalculation({ id: request.id, error: error.message });
+      }
+      activeRequest = 0;
+      if (queuedRequest) dispatchCalculation();
+    }, 0);
+  }
+
+  function scheduleCalculation(clearMeasurements = true) {
+    assistantHighlight = null;
+    $("clearHighlightButton").hidden = true;
+    if (clearMeasurements) {
+      marks = [];
+      updateMeasurements();
+    }
+    requestSequence++;
+    queuedRequest = {
+      id: requestSequence,
+      parameters: { ...parameters },
+      mask: customMask.slice(),
+      revision: customRevision,
+    };
+    $("calculationStatus").textContent = "正在计算光强分布…";
+    $("markButton").disabled = true;
+    $("compareButton").disabled = true;
+    $("exportButton").disabled = true;
+    document.dispatchEvent(new CustomEvent("lightlab:busy"));
+    if (!activeRequest) dispatchCalculation();
+  }
+
+  function receiveCalculation(data) {
+    if (data.id !== requestSequence) return;
+    if (data.error) {
+      $("calculationStatus").textContent = `计算失败 · ${data.error}`;
+      toast("计算未完成，请重置实验后重试");
+      document.dispatchEvent(
+        new CustomEvent("lightlab:error", { detail: data.error }),
+      );
+      return;
+    }
+    result = data;
+    computedParameters = data.parameters;
+    completedRevision = customRevision;
+    $("calculationStatus").textContent =
+      `${parameters.kind === "custom" ? "1024² FFT" : "解析计算"} · ${data.milliseconds.toFixed(0)} ms · 仿真数据`;
+    $("markButton").disabled = data.metrics.area === 0;
+    $("compareButton").disabled = false;
+    $("exportButton").disabled = false;
+    updateReadings();
+    colorizeField();
+    drawScreen();
+    drawProfile();
+    updateProbe();
+    document.dispatchEvent(new CustomEvent("lightlab:change"));
+  }
+
+  function updateForm() {
+    const multiple =
+      parameters.kind === "double" || parameters.kind === "grating";
+    const count = parameters.kind === "grating" ? parameters.count : 2;
+    const minSpacing = Math.round((parameters.width + 0.01) / 0.005) * 0.005;
+    const maxSpacing =
+      Math.floor(
+        Math.min(0.5, (0.88 - parameters.width) / (count - 1)) / 0.005,
+      ) * 0.005;
+    $("spacing").min = minSpacing.toFixed(3);
+    $("spacing").max = maxSpacing.toFixed(3);
+    if (multiple)
+      parameters.spacing = Math.max(
+        minSpacing,
+        Math.min(maxSpacing, parameters.spacing),
+      );
+    document.querySelectorAll("[data-kind]").forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.kind === parameters.kind),
+      );
+    });
+    document.querySelectorAll("[data-for]").forEach((element) => {
+      const group = element.dataset.for;
+      const visible =
+        group === "slit"
+          ? ["single", "double", "grating"].includes(parameters.kind)
+          : group === "multiple"
+            ? multiple
+            : group === parameters.kind;
+      element.hidden = !visible;
+    });
+    $("drawTools").hidden = parameters.kind !== "custom";
+    $("experimentTitle").textContent = names[parameters.kind];
+    if ($("experimentMenuLabel")) {
+      $("experimentMenuLabel").textContent = names[parameters.kind];
+    }
+    const expHeader = $("apertureStage")?.parentElement;
+    if (expHeader) {
+      expHeader.classList.toggle("custom-expanded", parameters.kind === "custom");
+    }
+    const primaryControl = $("primaryControl");
+    const moreDrawer = $("moreParamsDrawer");
+    const primaryHint = $("primaryHint");
+    if (primaryControl && moreDrawer) {
+      const primaryKey =
+        parameters.kind === "circle"
+          ? "diameter"
+          : parameters.kind === "single"
+            ? "width"
+            : parameters.kind === "double" || parameters.kind === "grating"
+              ? "spacing"
+              : null;
+      const hints = {
+        circle: "拖动改变孔径，观察中央亮斑大小变化",
+        single: "拖动改变缝宽，观察中央亮纹宽窄变化",
+        double: "拖动改变缝间距，观察干涉条纹疏密变化",
+        grating: "拖动改变缝间距，观察主极大间距变化",
+      };
+      ["diameter", "width", "spacing", "count", "height", "rotation"].forEach(
+        (key) => {
+          const wrap = $(key)?.closest(".parameter");
+          if (!wrap) return;
+          if (key === primaryKey) {
+            primaryControl.insertBefore(wrap, primaryHint);
+          } else {
+            moreDrawer.appendChild(wrap);
+          }
+        },
+      );
+      primaryControl.hidden = parameters.kind === "custom";
+      if (primaryHint && hints[parameters.kind]) {
+        primaryHint.textContent = hints[parameters.kind];
+      }
+      const moreSummary = $("moreParamsSummary");
+      if (moreSummary) {
+        if (parameters.kind === "double") {
+          moreSummary.textContent = `a=${parameters.width.toFixed(2)} · 旋转 ${parameters.rotation}°`;
+        } else if (parameters.kind === "grating") {
+          moreSummary.textContent = `N=${parameters.count} · 旋转 ${parameters.rotation}°`;
+        } else {
+          moreSummary.textContent = `旋转 ${parameters.rotation}°`;
+        }
+      }
+    }
+    if ($("sourceSummaryText")) {
+      $("sourceSummaryText").textContent =
+        `${parameters.wavelength} nm · ${parameters.distance.toFixed(1)} m`;
+    }
+    if ($("sourceWaveDot")) {
+      const [r, g, b] = wavelengthColor(parameters.wavelength);
+      $("sourceWaveDot").style.setProperty(
+        "--dot",
+        `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`,
+      );
+    }
+    document.querySelectorAll("[data-wave]").forEach((button) => {
+      button.classList.toggle(
+        "active-wave",
+        Number(button.dataset.wave) === parameters.wavelength,
+      );
+    });
+    for (const name of parameterNames) {
+      $(name).value = parameters[name];
+      let label = String(parameters[name]);
+      if (["width", "spacing"].includes(name))
+        label = `${parameters[name].toFixed(3)} mm`;
+      if (["height", "diameter"].includes(name))
+        label = `${parameters[name].toFixed(2)} mm`;
+      if (name === "rotation") label = `${parameters[name]}°`;
+      if (name === "wavelength") label = `${parameters[name]} nm`;
+      if (name === "distance") label = `${parameters[name].toFixed(1)} m`;
+      if (name === "fieldWidth") label = `${parameters[name]} mm`;
+      if (name === "gain") label = parameters[name].toFixed(1);
+      $(`${name}Value`).textContent = label;
+    }
+    $("undoButton").disabled = undoStack.length === 0;
+    drawAperture();
+  }
+
+  function updateReadings() {
+    const p = computedParameters;
+    const scale = p.wavelength * p.distance * 1e-3;
+    let label = "水平第一暗纹距离";
+    let value = scale / p.width;
+    let formula = "x₁ = λL / a";
+    if (p.kind === "circle") {
+      label = "第一暗环半径";
+      value = (1.219669891 * scale) / p.diameter;
+      formula = "r₁ ≈ 1.22 λL / D";
+    } else if (p.kind === "double" || p.kind === "grating") {
+      label = p.kind === "double" ? "干涉因子条纹间距" : "相邻主极大间距";
+      value = scale / p.spacing;
+      formula = "Δx = λL / d";
+    }
+    if (p.kind === "custom") {
+      label = "光阑采样精度";
+      value = 5;
+      formula = "256² 光阑 · 1024² 零填充";
+    } else if (p.rotation !== 0 && p.kind !== "circle") {
+      formula += " · 沿旋转后的局部横轴";
+    }
+    $("theoryLabel").textContent = label;
+    $("theoryValue").textContent =
+      p.kind === "custom" ? "5 μm" : `${value.toFixed(2)} mm`;
+    $("theoryFormula").textContent = formula;
+    $("areaValue").textContent = `${result.metrics.area.toFixed(4)} mm²`;
+    $("fresnelValue").textContent = result.metrics.fresnelNumber.toFixed(4);
+    $("modelStatus").textContent =
+      result.metrics.fresnelNumber <= 0.1
+        ? "满足远场教学提示阈值"
+        : "远场近似偏差可能增大";
+    const warningText =
+      result.metrics.area === 0
+        ? "光阑完全遮光，可用画笔添加透光区域"
+        : result.metrics.fresnelNumber > 0.1
+          ? "建议增大屏距或缩小光阑，使 Nꜰ ≤ 0.1"
+          : "";
+    $("modelWarning").textContent = warningText;
+    $("modelWarning").hidden = !warningText;
+    $("screenScale").textContent = `${p.fieldWidth} × ${p.fieldWidth} mm`;
+    updateComparisonDiff();
+  }
+
+  function apertureViewSpan() {
+    if (parameters.kind !== "custom") return Optics.APERTURE_SPAN_MM;
+    const angle = (parameters.rotation * Math.PI) / 180;
+    return (
+      Optics.APERTURE_SPAN_MM *
+      (Math.abs(Math.cos(angle)) + Math.abs(Math.sin(angle)))
+    );
+  }
+
+  function drawAperture() {
+    const context = apertureCanvas.getContext("2d");
+    const size = apertureCanvas.width;
+    const span = apertureViewSpan();
+    context.fillStyle = "#071015";
+    context.fillRect(0, 0, size, size);
+    context.strokeStyle = "#1b2e37";
+    context.lineWidth = 1;
+    for (let index = 1; index < 8; index++) {
+      const coordinate = (index * size) / 8;
+      context.beginPath();
+      context.moveTo(coordinate, 0);
+      context.lineTo(coordinate, size);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(0, coordinate);
+      context.lineTo(size, coordinate);
+      context.stroke();
+    }
+    const mask =
+      parameters.kind === "custom"
+        ? customMask
+        : Optics.generateMask(parameters);
+    const raster = document.createElement("canvas");
+    raster.width = Optics.MASK_SIZE;
+    raster.height = Optics.MASK_SIZE;
+    const rasterContext = raster.getContext("2d");
+    const pixels = rasterContext.createImageData(raster.width, raster.height);
+    for (let index = 0; index < mask.length; index++) {
+      pixels.data[index * 4] = 224;
+      pixels.data[index * 4 + 1] = 255;
+      pixels.data[index * 4 + 2] = 242;
+      pixels.data[index * 4 + 3] = Math.round(mask[index] * 255);
+    }
+    rasterContext.putImageData(pixels, 0, 0);
+    context.save();
+    context.translate(size / 2, size / 2);
+    if (parameters.kind === "custom")
+      context.rotate((-parameters.rotation * Math.PI) / 180);
+    const displaySize = (size * Optics.APERTURE_SPAN_MM) / span;
+    context.imageSmoothingEnabled = false;
+    context.drawImage(
+      raster,
+      -displaySize / 2,
+      -displaySize / 2,
+      displaySize,
+      displaySize,
+    );
+    context.restore();
+    if (
+      parameters.kind === "custom" &&
+      document.activeElement === apertureCanvas
+    ) {
+      const localX =
+        (keyboardPen.x / Optics.MASK_SIZE - 0.5) * Optics.APERTURE_SPAN_MM;
+      const localY =
+        (0.5 - keyboardPen.y / Optics.MASK_SIZE) * Optics.APERTURE_SPAN_MM;
+      const angle = (parameters.rotation * Math.PI) / 180;
+      const x = localX * Math.cos(angle) - localY * Math.sin(angle);
+      const y = localX * Math.sin(angle) + localY * Math.cos(angle);
+      context.strokeStyle = "#f3c787";
+      context.lineWidth = 2;
+      context.beginPath();
+      context.arc(
+        (x / span + 0.5) * size,
+        (0.5 - y / span) * size,
+        ((Number($("brush").value) / span) * size) / 2,
+        0,
+        Math.PI * 2,
+      );
+      context.stroke();
+    }
+    document.querySelector(".aperture-scale").textContent =
+      `${span.toFixed(2)} × ${span.toFixed(2)} mm`;
+  }
+
+  function wavelengthColor(wavelength) {
+    let red = 0,
+      green = 0,
+      blue = 0;
+    if (wavelength < 440) {
+      red = (440 - wavelength) / 60;
+      blue = 1;
+    } else if (wavelength < 490) {
+      green = (wavelength - 440) / 50;
+      blue = 1;
+    } else if (wavelength < 510) {
+      green = 1;
+      blue = (510 - wavelength) / 20;
+    } else if (wavelength < 580) {
+      red = (wavelength - 510) / 70;
+      green = 1;
+    } else if (wavelength < 645) {
+      red = 1;
+      green = (645 - wavelength) / 65;
+    } else red = 1;
+    return [red, green, blue].map((channel) =>
+      Math.round(255 * Math.pow(channel, 0.8)),
+    );
+  }
+
+  function colorize(field, size, canvas, wavelength, gain) {
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+    const pixels = context.createImageData(size, size);
+    const color = wavelengthColor(wavelength);
+    const multiplier = Math.pow(10, gain) - 1;
+    for (let index = 0; index < field.length; index++) {
+      const intensity = Math.max(0, Math.min(1, field[index]));
+      const level =
+        multiplier > 0
+          ? Math.log1p(intensity * multiplier) / Math.log1p(multiplier)
+          : intensity;
+      const highlight = Math.pow(level, 9) * 0.55;
+      pixels.data[index * 4] =
+        3 + (color[0] * level + (255 - color[0]) * highlight) * 0.98;
+      pixels.data[index * 4 + 1] =
+        8 + (color[1] * level + (255 - color[1]) * highlight) * 0.96;
+      pixels.data[index * 4 + 2] =
+        11 + (color[2] * level + (255 - color[2]) * highlight) * 0.95;
+      pixels.data[index * 4 + 3] = 255;
+    }
+    context.putImageData(pixels, 0, 0);
+  }
+
+  function colorizeField() {
+    if (result)
+      colorize(
+        result.field,
+        result.size,
+        fieldImage,
+        computedParameters.wavelength,
+        parameters.gain,
+      );
+  }
+
+  function screenPlot() {
+    const scale = screenCanvas.width / Math.max(1, screenCanvas.clientWidth);
+    return {
+      left: 44 * scale,
+      top: 38 * scale,
+      size: screenCanvas.width - 82 * scale,
+      scale,
+    };
+  }
+
+  function drawScreen() {
+    if (!result) return;
+    const context = screenCanvas.getContext("2d");
+    const plot = screenPlot();
+    const width = computedParameters.fieldWidth;
+    context.fillStyle = "#03090c";
+    context.fillRect(0, 0, screenCanvas.width, screenCanvas.height);
+    context.imageSmoothingEnabled = true;
+    context.drawImage(fieldImage, plot.left, plot.top, plot.size, plot.size);
+    context.font = `${11 * plot.scale}px "Segoe UI", sans-serif`;
+    if ($("gridToggle").checked) {
+      for (let index = 0; index <= 4; index++) {
+        const offset = (index / 4) * plot.size;
+        context.strokeStyle = index === 2 ? "#95b8c035" : "#91a6af1a";
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(plot.left + offset, plot.top);
+        context.lineTo(plot.left + offset, plot.top + plot.size);
+        context.stroke();
+        context.beginPath();
+        context.moveTo(plot.left, plot.top + offset);
+        context.lineTo(plot.left + plot.size, plot.top + offset);
+        context.stroke();
+        context.fillStyle = "#a2b9c2";
+        context.textAlign = "center";
+        context.fillText(
+          ((index / 4 - 0.5) * width).toFixed(0),
+          plot.left + offset,
+          plot.top + plot.size + 20 * plot.scale,
+        );
+        context.textAlign = "right";
+        context.fillText(
+          ((0.5 - index / 4) * width).toFixed(0),
+          plot.left - 8 * plot.scale,
+          plot.top + offset + 4 * plot.scale,
+        );
+      }
+      const y = plot.top + (0.5 - probe.y / width) * plot.size;
+      context.strokeStyle = "#d1e7ee88";
+      context.setLineDash([5, 6]);
+      context.beginPath();
+      context.moveTo(plot.left, y);
+      context.lineTo(plot.left + plot.size, y);
+      context.stroke();
+      context.setLineDash([]);
+      context.fillStyle = "#b2c4cd";
+      context.textAlign = "right";
+      context.fillText(
+        "x / mm",
+        plot.left + plot.size,
+        plot.top + plot.size + 37 * plot.scale,
+      );
+      context.save();
+      context.translate(11 * plot.scale, plot.top + plot.size / 2);
+      context.rotate(-Math.PI / 2);
+      context.textAlign = "center";
+      context.fillText("y / mm", 0, 0);
+      context.restore();
+    }
+    const x = plot.left + (probe.x / width + 0.5) * plot.size;
+    const y = plot.top + (0.5 - probe.y / width) * plot.size;
+    context.strokeStyle = "#e0f4fa";
+    context.lineWidth = 1.4;
+    context.beginPath();
+    context.arc(x, y, 4 * plot.scale, 0, Math.PI * 2);
+    context.stroke();
+    marks.forEach((mark, index) => {
+      const markX = plot.left + (mark.x / width + 0.5) * plot.size;
+      const markY = plot.top + (0.5 - mark.y / width) * plot.size;
+      if (
+        markX < plot.left ||
+        markX > plot.left + plot.size ||
+        markY < plot.top ||
+        markY > plot.top + plot.size
+      )
+        return;
+      context.fillStyle = "#f3c787";
+      context.beginPath();
+      context.arc(markX, markY, 2.5 * plot.scale, 0, Math.PI * 2);
+      context.fill();
+      context.textAlign = "left";
+      context.fillText(
+        String(index + 1),
+        markX + 8 * plot.scale,
+        markY - 8 * plot.scale,
+      );
+    });
+    if (assistantHighlight) {
+      const { type, value, label } = assistantHighlight;
+      const centerX = plot.left + plot.size / 2,
+        centerY = plot.top + plot.size / 2;
+      const pixels = (value / width) * plot.size;
+      context.save();
+      context.beginPath();
+      context.rect(plot.left, plot.top, plot.size, plot.size);
+      context.clip();
+      context.translate(centerX, centerY);
+      context.rotate((-computedParameters.rotation * Math.PI) / 180);
+      context.strokeStyle = "#f3c787";
+      context.lineWidth = 1.5 * plot.scale;
+      context.setLineDash([5 * plot.scale, 4 * plot.scale]);
+      if (type === "ring") {
+        context.beginPath();
+        context.arc(0, 0, pixels, 0, Math.PI * 2);
+        context.stroke();
+      } else {
+        [-1, 1].forEach((sign) => {
+          context.beginPath();
+          context.moveTo(sign * pixels, -plot.size);
+          context.lineTo(sign * pixels, plot.size);
+          context.stroke();
+        });
+      }
+      context.restore();
+      context.fillStyle = "#f3c787";
+      context.font = `${11 * plot.scale}px "Microsoft YaHei", sans-serif`;
+      context.textAlign = "left";
+      context.fillText(
+        label,
+        plot.left + 8 * plot.scale,
+        plot.top + 19 * plot.scale,
+      );
+    }
+  }
+
+  function sampledIntensity(x, y) {
+    if (!result) return 0;
+    const p = computedParameters;
+    if (p.kind !== "custom") return Optics.analyticIntensity(p, x, y);
+    const size = result.size;
+    const u = Math.max(
+      0,
+      Math.min(size - 1, (x / p.fieldWidth + 0.5) * size - 0.5),
+    );
+    const v = Math.max(
+      0,
+      Math.min(size - 1, (0.5 - y / p.fieldWidth) * size - 0.5),
+    );
+    const x0 = Math.floor(u),
+      y0 = Math.floor(v);
+    const x1 = Math.min(x0 + 1, size - 1),
+      y1 = Math.min(y0 + 1, size - 1);
+    const tx = u - x0,
+      ty = v - y0;
+    const field = result.field;
+    return (
+      (field[y0 * size + x0] * (1 - tx) + field[y0 * size + x1] * tx) *
+        (1 - ty) +
+      (field[y1 * size + x0] * (1 - tx) + field[y1 * size + x1] * tx) * ty
+    );
+  }
+
+  function currentProfile() {
+    return Array.from({ length: 513 }, (_, index) =>
+      sampledIntensity(
+        (index / 512 - 0.5) * computedParameters.fieldWidth,
+        probe.y,
+      ),
+    );
+  }
+
+  function chartPlot() {
+    const ratio = window.devicePixelRatio || 1;
+    return {
+      left: 44 * ratio,
+      top: 24 * ratio,
+      width: profileCanvas.width - 82 * ratio,
+      height: profileCanvas.height - 54 * ratio,
+    };
+  }
+
+  function drawProfile() {
+    if (!result) return;
+    const ratio = window.devicePixelRatio || 1;
+    profileCanvas.width = Math.round(profileCanvas.clientWidth * ratio);
+    profileCanvas.height = Math.round(profileCanvas.clientHeight * ratio);
+    const context = profileCanvas.getContext("2d");
+    const plot = chartPlot();
+    const width = computedParameters.fieldWidth;
+    context.clearRect(0, 0, profileCanvas.width, profileCanvas.height);
+    context.font = `${12 * ratio}px "Segoe UI", sans-serif`;
+    for (let index = 0; index <= 4; index++) {
+      const y = plot.top + (index / 4) * plot.height;
+      context.strokeStyle = "#2c424d";
+      context.lineWidth = 1;
+      context.beginPath();
+      context.moveTo(plot.left, y);
+      context.lineTo(plot.left + plot.width, y);
+      context.stroke();
+      context.fillStyle = "#a3b6bf";
+      context.textAlign = "right";
+      context.fillText(
+        (1 - index / 4).toFixed(2),
+        plot.left - 9 * ratio,
+        y + 4 * ratio,
+      );
+      const x = plot.left + (index / 4) * plot.width;
+      context.textAlign = "center";
+      context.fillText(
+        ((index / 4 - 0.5) * width).toFixed(0),
+        x,
+        plot.top + plot.height + 22 * ratio,
+      );
+    }
+    context.fillStyle = "#a3b6bf";
+    context.textAlign = "left";
+    context.fillText("I / I(0)", plot.left, 16 * ratio);
+    context.textAlign = "right";
+    context.fillText("x / mm", plot.left + plot.width, 16 * ratio);
+    function line(values, fieldWidth, color, dashed) {
+      context.save();
+      context.beginPath();
+      context.rect(plot.left, plot.top, plot.width, plot.height);
+      context.clip();
+      context.strokeStyle = color;
+      context.lineWidth = 1.6 * ratio;
+      context.setLineDash(dashed ? [6 * ratio, 5 * ratio] : []);
+      context.beginPath();
+      values.forEach((value, index) => {
+        const coordinate = (index / (values.length - 1) - 0.5) * fieldWidth;
+        const x = plot.left + (coordinate / width + 0.5) * plot.width;
+        const y = plot.top + (1 - Math.min(1, value)) * plot.height;
+        if (index === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      });
+      context.stroke();
+      context.restore();
+    }
+    if (comparison)
+      line(
+        comparison.profile,
+        comparison.parameters.fieldWidth,
+        "#f3c787",
+        true,
+      );
+    line(currentProfile(), width, "#91edc7", false);
+    const probeX = plot.left + (probe.x / width + 0.5) * plot.width;
+    const probeY =
+      plot.top + (1 - sampledIntensity(probe.x, probe.y)) * plot.height;
+    context.strokeStyle = "#93aaa877";
+    context.setLineDash([3 * ratio, 4 * ratio]);
+    context.beginPath();
+    context.moveTo(probeX, plot.top);
+    context.lineTo(probeX, plot.top + plot.height);
+    context.stroke();
+    context.setLineDash([]);
+    context.fillStyle = "#e3fff0";
+    context.beginPath();
+    context.arc(probeX, probeY, 3 * ratio, 0, Math.PI * 2);
+    context.fill();
+    $("sliceLabel").textContent = `水平截面 y = ${probe.y.toFixed(2)} mm`;
+  }
+
+  function updateProbe() {
+    $("probeX").textContent = `${probe.x.toFixed(2)} mm`;
+    $("probeY").textContent = `${probe.y.toFixed(2)} mm`;
+    $("probeI").textContent = sampledIntensity(probe.x, probe.y).toFixed(4);
+  }
+
+  function moveProbe(x, y) {
+    if (!result) return;
+    const halfWidth = computedParameters.fieldWidth / 2;
+    probe = {
+      x: Math.max(-halfWidth, Math.min(halfWidth, x)),
+      y: Math.max(-halfWidth, Math.min(halfWidth, y)),
+    };
+    parameters.sliceY = probe.y;
+    updateProbe();
+    drawScreen();
+    drawProfile();
+  }
+
+  function updateMeasurements() {
+    $("measurementRows").replaceChildren();
+    marks.forEach((mark, index) => {
+      const row = document.createElement("tr");
+      [
+        String(index + 1),
+        mark.x.toFixed(3),
+        mark.y.toFixed(3),
+        mark.intensity.toFixed(5),
+      ].forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      $("measurementRows").appendChild(row);
+    });
+    let summary = "记录两个位置，测量它们的水平间距。";
+    if (marks.length === 1) summary = "已记录一个位置，继续选择第二个位置。";
+    if (marks.length >= 2) {
+      const a = marks[marks.length - 2],
+        b = marks[marks.length - 1];
+      summary = `最近两点 Δx = ${Math.abs(b.x - a.x).toFixed(3)} mm，Δy = ${Math.abs(b.y - a.y).toFixed(3)} mm`;
+    }
+    $("measurementSummary").textContent = summary;
+    if ($("measureButtonLabel")) {
+      $("measureButtonLabel").textContent = marks.length
+        ? `测量记录 · ${marks.length}`
+        : "测量";
+    }
+    document.dispatchEvent(new CustomEvent("lightlab:measure"));
+  }
+
+  function localCanvasPosition(event, canvas) {
+    const bounds = canvas.getBoundingClientRect();
+    return {
+      x: ((event.clientX - bounds.left) / bounds.width) * canvas.width,
+      y: ((event.clientY - bounds.top) / bounds.height) * canvas.height,
+    };
+  }
+
+  function maskPosition(event) {
+    const point = localCanvasPosition(event, apertureCanvas);
+    const span = apertureViewSpan();
+    const x = (point.x / apertureCanvas.width - 0.5) * span;
+    const y = (0.5 - point.y / apertureCanvas.height) * span;
+    const angle = (parameters.rotation * Math.PI) / 180;
+    return {
+      x:
+        ((x * Math.cos(angle) + y * Math.sin(angle)) / Optics.APERTURE_SPAN_MM +
+          0.5) *
+        Optics.MASK_SIZE,
+      y:
+        (0.5 -
+          (-x * Math.sin(angle) + y * Math.cos(angle)) /
+            Optics.APERTURE_SPAN_MM) *
+        Optics.MASK_SIZE,
+    };
+  }
+
+  function saveUndo() {
+    undoStack.push(customMask.slice());
+    if (undoStack.length > 20) undoStack.shift();
+    $("undoButton").disabled = false;
+  }
+
+  function paintPoint(point) {
+    const radius =
+      ((Number($("brush").value) / Optics.APERTURE_SPAN_MM) *
+        Optics.MASK_SIZE) /
+      2;
+    for (
+      let row = Math.max(0, Math.floor(point.y - radius));
+      row <= Math.min(255, Math.ceil(point.y + radius));
+      row++
+    ) {
+      for (
+        let column = Math.max(0, Math.floor(point.x - radius));
+        column <= Math.min(255, Math.ceil(point.x + radius));
+        column++
+      ) {
+        if (Math.hypot(column + 0.5 - point.x, row + 0.5 - point.y) <= radius) {
+          customMask[row * 256 + column] = erase ? 0 : 1;
+        }
+      }
+    }
+  }
+
+  function paintStroke(point) {
+    if (previousPoint) {
+      const steps = Math.max(
+        1,
+        Math.ceil(
+          Math.hypot(point.x - previousPoint.x, point.y - previousPoint.y) / 2,
+        ),
+      );
+      for (let step = 1; step <= steps; step++) {
+        paintPoint({
+          x: previousPoint.x + ((point.x - previousPoint.x) * step) / steps,
+          y: previousPoint.y + ((point.y - previousPoint.y) * step) / steps,
+        });
+      }
+    } else paintPoint(point);
+    previousPoint = point;
+    customRevision++;
+    drawAperture();
+    clearTimeout(drawingTimer);
+    drawingTimer = setTimeout(() => scheduleCalculation(), 120);
+  }
+
+  document.querySelectorAll("[data-kind]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const nextKind = button.dataset.kind;
+      if (nextKind === parameters.kind) return;
+      if (nextKind === "custom") {
+        customMask = Optics.generateMask(parameters);
+        parameters.rotation = 0;
+        customRevision++;
+        undoStack = [];
+        toast("已把当前光阑转为画布，可以直接编辑");
+      }
+      parameters.kind = nextKind;
+      probe = { x: 0, y: 0 };
+      parameters.sliceY = 0;
+      updateForm();
+      scheduleCalculation();
+    }),
+  );
+
+  parameterNames.forEach((name) =>
+    $(name).addEventListener("input", () => {
+      parameters[name] = Number($(name).value);
+      if (name === "gain") {
+        $("gainValue").textContent = parameters.gain.toFixed(1);
+        colorizeField();
+        drawScreen();
+        return;
+      }
+      if (name === "fieldWidth") {
+        probe.x = Math.max(
+          -parameters.fieldWidth / 2,
+          Math.min(parameters.fieldWidth / 2, probe.x),
+        );
+        probe.y = Math.max(
+          -parameters.fieldWidth / 2,
+          Math.min(parameters.fieldWidth / 2, probe.y),
+        );
+      }
+      updateForm();
+      scheduleCalculation(name !== "fieldWidth");
+    }),
+  );
+  document.querySelectorAll("[data-wave]").forEach((button) =>
+    button.addEventListener("click", () => {
+      parameters.wavelength = Number(button.dataset.wave);
+      updateForm();
+      scheduleCalculation();
+    }),
+  );
+  $("brush").addEventListener("input", () => {
+    $("brushValue").textContent = `${Number($("brush").value).toFixed(2)} mm`;
+  });
+  $("drawButton").addEventListener("click", () => {
+    erase = false;
+    $("drawButton").setAttribute("aria-pressed", "true");
+    $("eraseButton").setAttribute("aria-pressed", "false");
+  });
+  $("eraseButton").addEventListener("click", () => {
+    erase = true;
+    $("drawButton").setAttribute("aria-pressed", "false");
+    $("eraseButton").setAttribute("aria-pressed", "true");
+  });
+  $("undoButton").addEventListener("click", () => {
+    if (!undoStack.length) return;
+    customMask = undoStack.pop();
+    customRevision++;
+    updateForm();
+    scheduleCalculation();
+  });
+  $("clearButton").addEventListener("click", () => {
+    saveUndo();
+    customMask.fill(0);
+    customRevision++;
+    drawAperture();
+    scheduleCalculation();
+  });
+  apertureCanvas.addEventListener("pointerdown", (event) => {
+    if (parameters.kind !== "custom") return;
+    event.preventDefault();
+    apertureCanvas.focus();
+    apertureCanvas.setPointerCapture(event.pointerId);
+    saveUndo();
+    drawing = true;
+    previousPoint = null;
+    paintStroke(maskPosition(event));
+  });
+  apertureCanvas.addEventListener("pointermove", (event) => {
+    if (drawing) paintStroke(maskPosition(event));
+  });
+  function finishStroke() {
+    if (!drawing) return;
+    drawing = false;
+    previousPoint = null;
+    clearTimeout(drawingTimer);
+    scheduleCalculation();
+  }
+  apertureCanvas.addEventListener("pointerup", finishStroke);
+  apertureCanvas.addEventListener("pointercancel", finishStroke);
+  apertureCanvas.addEventListener("lostpointercapture", finishStroke);
+  apertureCanvas.addEventListener("focus", drawAperture);
+  apertureCanvas.addEventListener("blur", drawAperture);
+  apertureCanvas.addEventListener("keydown", (event) => {
+    if (parameters.kind !== "custom") return;
+    const step = event.shiftKey ? 10 : 2;
+    if (event.key === "ArrowLeft") keyboardPen.x -= step;
+    else if (event.key === "ArrowRight") keyboardPen.x += step;
+    else if (event.key === "ArrowUp") keyboardPen.y -= step;
+    else if (event.key === "ArrowDown") keyboardPen.y += step;
+    else if (event.key === " ") {
+      saveUndo();
+      paintPoint(keyboardPen);
+      customRevision++;
+      scheduleCalculation();
+    } else return;
+    event.preventDefault();
+    keyboardPen.x = Math.max(0, Math.min(255, keyboardPen.x));
+    keyboardPen.y = Math.max(0, Math.min(255, keyboardPen.y));
+    drawAperture();
+  });
+  screenCanvas.addEventListener("pointerdown", (event) => {
+    if (!result) return;
+    const point = localCanvasPosition(event, screenCanvas);
+    const plot = screenPlot();
+    moveProbe(
+      ((point.x - plot.left) / plot.size - 0.5) * computedParameters.fieldWidth,
+      (0.5 - (point.y - plot.top) / plot.size) * computedParameters.fieldWidth,
+    );
+  });
+  profileCanvas.addEventListener("pointerdown", (event) => {
+    if (!result) return;
+    const point = localCanvasPosition(event, profileCanvas);
+    const plot = chartPlot();
+    moveProbe(
+      ((point.x - plot.left) / plot.width - 0.5) *
+        computedParameters.fieldWidth,
+      probe.y,
+    );
+  });
+  [screenCanvas, profileCanvas].forEach((canvas) =>
+    canvas.addEventListener("keydown", (event) => {
+      const step = event.shiftKey ? 1 : 0.1;
+      let x = probe.x,
+        y = probe.y;
+      if (event.key === "ArrowLeft") x -= step;
+      else if (event.key === "ArrowRight") x += step;
+      else if (event.key === "ArrowUp") y += step;
+      else if (event.key === "ArrowDown") y -= step;
+      else return;
+      event.preventDefault();
+      moveProbe(x, y);
+    }),
+  );
+  $("centerSliceButton").addEventListener("click", () => moveProbe(0, 0));
+  $("gridToggle").addEventListener("change", drawScreen);
+  $("markButton").addEventListener("click", () => {
+    if (!result) return;
+    marks.push({ ...probe, intensity: sampledIntensity(probe.x, probe.y) });
+    if (marks.length > 12) marks.shift();
+    updateMeasurements();
+    drawScreen();
+  });
+  $("clearMarksButton").addEventListener("click", () => {
+    marks = [];
+    updateMeasurements();
+    drawScreen();
+  });
+  function syncStageSide() {
+    const side = $("stageSide");
+    if (!side) return;
+    const showMeasure = $("measurePanel") && !$("measurePanel").hidden;
+    const showCompare = $("comparisonPreview") && !$("comparisonPreview").hidden;
+    side.hidden = !showMeasure && !showCompare;
+  }
+
+  function theoryMetric(p) {
+    const scale = p.wavelength * p.distance * 1e-3;
+    if (p.kind === "circle") {
+      return {
+        label: "第一暗环半径",
+        value: (1.219669891 * scale) / p.diameter,
+        unit: "mm",
+      };
+    }
+    if (p.kind === "double" || p.kind === "grating") {
+      return {
+        label: p.kind === "double" ? "干涉因子条纹间距" : "相邻主极大间距",
+        value: scale / p.spacing,
+        unit: "mm",
+      };
+    }
+    if (p.kind === "single") {
+      return {
+        label: "水平第一暗纹距离",
+        value: scale / p.width,
+        unit: "mm",
+      };
+    }
+    return null;
+  }
+
+  function updateComparisonDiff() {
+    const node = $("comparisonDiffSummary");
+    if (!node) return;
+    if (!comparison || !computedParameters) {
+      node.textContent = "";
+      return;
+    }
+    const before = comparison.parameters;
+    const after = computedParameters;
+    const changes = [];
+    if (before.kind !== after.kind) {
+      changes.push(`光阑 ${names[before.kind]} → ${names[after.kind]}`);
+    }
+    if (before.diameter !== after.diameter && after.kind === "circle") {
+      changes.push(`孔径 ${before.diameter.toFixed(2)} → ${after.diameter.toFixed(2)} mm`);
+    }
+    if (before.spacing !== after.spacing && (after.kind === "double" || after.kind === "grating")) {
+      changes.push(`缝间距 ${before.spacing.toFixed(3)} → ${after.spacing.toFixed(3)} mm`);
+    }
+    if (before.width !== after.width && ["single", "double", "grating"].includes(after.kind)) {
+      changes.push(`缝宽 ${before.width.toFixed(3)} → ${after.width.toFixed(3)} mm`);
+    }
+    if (before.wavelength !== after.wavelength) {
+      changes.push(`波长 ${before.wavelength} → ${after.wavelength} nm`);
+    }
+    if (before.distance !== after.distance) {
+      changes.push(`屏距 ${before.distance.toFixed(1)} → ${after.distance.toFixed(1)} m`);
+    }
+    if (before.rotation !== after.rotation) {
+      changes.push(`旋转 ${before.rotation}° → ${after.rotation}°`);
+    }
+    const tBefore = theoryMetric(before);
+    const tAfter = theoryMetric(after);
+    let outcome = "";
+    if (tBefore && tAfter && before.kind === after.kind) {
+      outcome = `${tAfter.label} ${tBefore.value.toFixed(2)} → ${tAfter.value.toFixed(2)} ${tAfter.unit}`;
+    }
+    if (!changes.length) {
+      node.textContent = "已保存当前基准。修改一个参数，即可在此查看前后变化。";
+      return;
+    }
+    node.textContent = outcome
+      ? `${changes.join("，")}；${outcome}`
+      : `已改变：${changes.join("，")}`;
+  }
+
+  function saveComparison() {
+    if (!result) return;
+    comparison = {
+      parameters: { ...computedParameters },
+      sliceY: probe.y,
+      profile: currentProfile(),
+      field: result.field.slice(),
+    };
+    $("compareLegend").hidden = false;
+    $("removeCompareButton").hidden = false;
+    $("comparisonPreview").hidden = false;
+    syncStageSide();
+    updateComparisonDiff();
+    const p = comparison.parameters;
+    const apertureDescription =
+      p.kind === "custom"
+        ? "自定义透光区域"
+        : p.kind === "circle"
+          ? `D = ${p.diameter.toFixed(2)} mm`
+          : `${p.kind === "single" ? "" : `N = ${p.kind === "double" ? 2 : p.count}，d = ${p.spacing.toFixed(3)} mm，`}a = ${p.width.toFixed(3)} mm，h = ${p.height.toFixed(2)} mm`;
+    $("comparisonDescription").textContent =
+      `${names[p.kind]} · λ = ${p.wavelength} nm · L = ${p.distance} m · ` +
+      `${apertureDescription} · ` +
+      `旋转 ${p.rotation}° · 截面 y = ${probe.y.toFixed(2)} mm`;
+    colorize(
+      comparison.field,
+      result.size,
+      $("comparisonCanvas"),
+      p.wavelength,
+      parameters.gain,
+    );
+    drawProfile();
+    toast("对照已保存，可以修改一个参数观察变化");
+  }
+  $("compareButton").addEventListener("click", saveComparison);
+  $("removeCompareButton").addEventListener("click", () => {
+    comparison = null;
+    $("compareLegend").hidden = true;
+    $("removeCompareButton").hidden = true;
+    $("comparisonPreview").hidden = true;
+    syncStageSide();
+    drawProfile();
+  });
+  $("resetButton").addEventListener("click", () => {
+    Object.assign(parameters, defaults);
+    probe = { x: 0, y: 0 };
+    customMask = Optics.generateMask(defaults);
+    customRevision++;
+    undoStack = [];
+    comparison = null;
+    $("compareLegend").hidden = true;
+    $("removeCompareButton").hidden = true;
+    $("comparisonPreview").hidden = true;
+    syncStageSide();
+    $("gridToggle").checked = true;
+    updateForm();
+    scheduleCalculation();
+  });
+  $("helpButton").addEventListener("click", () => $("helpDialog").showModal());
+  $("closeHelpButton").addEventListener("click", () => $("helpDialog").close());
+  $("helpDialog").addEventListener("click", (event) => {
+    if (event.target === $("helpDialog")) {
+      const bounds = $("helpDialog").getBoundingClientRect();
+      if (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      )
+        $("helpDialog").close();
+    }
+  });
+  $("fullscreenButton").addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await $("screenWrap").requestFullscreen();
+    } catch (error) {
+      toast("当前浏览器未允许全屏，可使用浏览器缩放观察");
+    }
+  });
+  $("exitFullscreenButton").addEventListener("click", async () => {
+    if (document.fullscreenElement) await document.exitFullscreen();
+  });
+  document.addEventListener("fullscreenchange", drawScreen);
+  $("exportButton").addEventListener("click", () => {
+    if (!result) return;
+    const data = {
+      format: "light-shapes-experiment-v1",
+      dataType: "simulation",
+      model:
+        "Uniform coherent illumination; scalar paraxial Fraunhofer diffraction",
+      normalization: "I / I(0), current aperture on-axis intensity",
+      createdAt: new Date().toISOString(),
+      parameters: computedParameters,
+      metrics: result.metrics,
+      measurementMarks: marks,
+      sliceYmm: probe.y,
+      profile: currentProfile().map((intensity, index) => ({
+        xMm: (index / 512 - 0.5) * computedParameters.fieldWidth,
+        intensity,
+      })),
+      customMask:
+        parameters.kind === "custom"
+          ? { size: 256, spanMm: 1.28, values: Array.from(customMask) }
+          : null,
+      comparison: comparison
+        ? {
+            parameters: comparison.parameters,
+            sliceYmm: comparison.sliceY,
+            profile: comparison.profile,
+          }
+        : null,
+    };
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `光的形状-${parameters.kind}-${Date.now()}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("已导出参数、测量记录和线性光强数据");
+  });
+  // The assistant only sees copied experiment data. Parameter-changing actions
+  // remain inside this controller and complete after the physical calculation.
+  function getSnapshot() {
+    if (!result || result.id !== requestSequence) return null;
+    return JSON.parse(
+      JSON.stringify({
+        version: 1,
+        calculationId: result.id,
+        capturedAt: new Date().toISOString(),
+        parameters: { ...computedParameters, gain: parameters.gain },
+        metrics: result.metrics,
+        customRevision:
+          computedParameters.kind === "custom" ? completedRevision : 0,
+        probe: { ...probe, intensity: sampledIntensity(probe.x, probe.y) },
+        marks,
+        profile: currentProfile().filter((_, index) => index % 8 === 0),
+        sliceY: probe.y,
+        comparison: comparison
+          ? { parameters: comparison.parameters, sliceY: comparison.sliceY }
+          : null,
+      }),
+    );
+  }
+  function applyParameters(patch) {
+    const allowed = [
+      "kind",
+      "diameter",
+      "spacing",
+      "width",
+      "height",
+      "count",
+      "rotation",
+      "wavelength",
+      "distance",
+      "fieldWidth",
+    ];
+    for (const [key, value] of Object.entries(patch)) {
+      if (!allowed.includes(key)) throw new Error("不允许修改此参数");
+      if (key === "kind") {
+        if (!["circle", "single", "double", "grating"].includes(value))
+          throw new Error("不支持此光阑类型");
+      } else if (
+        !Number.isFinite(value) ||
+        value < Number($(key).min) ||
+        value > Number($(key).max)
+      )
+        throw new Error("参数超出可调范围");
+    }
+    return new Promise((resolve, reject) => {
+      const cleanup = () => {
+        document.removeEventListener("lightlab:change", done);
+        document.removeEventListener("lightlab:error", failed);
+      };
+      const done = () => {
+        cleanup();
+        resolve(getSnapshot());
+      };
+      const failed = (event) => {
+        cleanup();
+        reject(new Error(event.detail));
+      };
+      document.addEventListener("lightlab:change", done);
+      document.addEventListener("lightlab:error", failed);
+      Object.assign(parameters, patch);
+      updateForm();
+      scheduleCalculation();
+    });
+  }
+  window.LightLab = Object.freeze({
+    getSnapshot,
+    async runComparison(patch, baseline) {
+      if (assistantLocked || !getSnapshot())
+        throw new Error("实验正在计算，请稍后重试。");
+      assistantLocked = true;
+      const controls = document.querySelector(".controls");
+      const observation = document.querySelector(".observation");
+      controls.inert = true;
+      observation.inert = true;
+      try {
+        if (baseline) await applyParameters(baseline);
+        moveProbe(0, 0);
+        const before = getSnapshot();
+        saveComparison();
+        const after = await applyParameters(patch);
+        return { before, after };
+      } finally {
+        assistantLocked = false;
+        controls.inert = false;
+        observation.inert = false;
+      }
+    },
+    highlight(type, snapshot) {
+      const current = getSnapshot();
+      if (
+        !current ||
+        AssistantCore.signature(snapshot) !== AssistantCore.signature(current)
+      )
+        throw new Error("实验参数已变化，请重新提问后标注。");
+      const f = AssistantCore.feature(current.parameters);
+      if (!f || f.highlight !== type) throw new Error("当前图案不支持该标注。");
+      if (f.value > current.parameters.fieldWidth / 2)
+        throw new Error("标注超出当前视野，请增大观察视野后重新提问。");
+      assistantHighlight = {
+        type,
+        value: f.value,
+        label: `${f.label} ${f.value.toFixed(2)} mm`,
+      };
+      $("clearHighlightButton").hidden = false;
+      drawScreen();
+    },
+  });
+  $("clearHighlightButton").addEventListener("click", () => {
+    assistantHighlight = null;
+    $("clearHighlightButton").hidden = true;
+    drawScreen();
+  });
+  const motionButton = $("motionToggle");
+  if (motionButton) {
+    const prefersReduced =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+    const setMotion = (reduced) => {
+      document.documentElement.classList.toggle("reduce-motion", reduced);
+      motionButton.setAttribute("aria-pressed", String(reduced));
+    };
+    setMotion(prefersReduced);
+    motionButton.addEventListener("click", () => {
+      const next = !document.documentElement.classList.contains("reduce-motion");
+      setMotion(next);
+      toast(next ? "已开启减弱动效" : "已恢复标准动效");
+    });
+  }
+  function bindToggle(buttonId, panelId, onToggle) {
+    const button = $(buttonId);
+    const panel = $(panelId);
+    if (!button || !panel) return;
+    button.addEventListener("click", () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      onToggle?.(open);
+    });
+  }
+  bindToggle("experimentMenuButton", "experimentMenu");
+  bindToggle("sourceToggle", "sourceDrawer");
+  bindToggle("moreParamsToggle", "moreParamsDrawer");
+  bindToggle("displayToggle", "displayDrawer");
+  bindToggle("measureToggle", "measurePanel", () => syncStageSide());
+  $("closeSourceDrawer")?.addEventListener("click", () => {
+    $("sourceDrawer").hidden = true;
+    $("sourceToggle").setAttribute("aria-expanded", "false");
+  });
+  $("closeDisplayDrawer")?.addEventListener("click", () => {
+    $("displayDrawer").hidden = true;
+    $("displayToggle").setAttribute("aria-expanded", "false");
+  });
+  $("closeMeasurePanel")?.addEventListener("click", () => {
+    $("measurePanel").hidden = true;
+    $("measureToggle").setAttribute("aria-expanded", "false");
+    syncStageSide();
+  });
+  $("quickCustomButton")?.addEventListener("click", () => {
+    document.querySelector('[data-kind="custom"]')?.click();
+  });
+  document.querySelectorAll("[data-kind]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if ($("experimentMenu")) {
+        $("experimentMenu").hidden = true;
+        $("experimentMenuButton")?.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+  document.addEventListener("click", (event) => {
+    const menu = $("experimentMenu");
+    if (
+      menu &&
+      !menu.hidden &&
+      !menu.contains(event.target) &&
+      !$("experimentMenuButton")?.contains(event.target)
+    ) {
+      menu.hidden = true;
+      $("experimentMenuButton")?.setAttribute("aria-expanded", "false");
+    }
+    const display = $("displayDrawer");
+    if (
+      display &&
+      !display.hidden &&
+      !display.contains(event.target) &&
+      !$("displayToggle")?.contains(event.target)
+    ) {
+      display.hidden = true;
+      $("displayToggle")?.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if ($("experimentMenu") && !$("experimentMenu").hidden) {
+      $("experimentMenu").hidden = true;
+      $("experimentMenuButton")?.setAttribute("aria-expanded", "false");
+      $("experimentMenuButton")?.focus();
+    }
+    if ($("displayDrawer") && !$("displayDrawer").hidden) {
+      $("displayDrawer").hidden = true;
+      $("displayToggle")?.setAttribute("aria-expanded", "false");
+      $("displayToggle")?.focus();
+    }
+  });
+  const resizeObserver = new ResizeObserver(() => {
+    if (result) {
+      drawScreen();
+      drawProfile();
+    }
+  });
+  resizeObserver.observe(profileCanvas);
+  resizeObserver.observe(screenCanvas);
+  createWorker();
+  updateForm();
+  updateMeasurements();
+  scheduleCalculation();
+})();
+
+</script>
+    <script>
+/* Pure experiment guidance: deterministic demo rules, no model or network. */
+(function (root) {
+  "use strict";
+  const names = {
+    circle: "圆孔衍射",
+    single: "单缝衍射",
+    double: "双缝干涉",
+    grating: "多缝光栅",
+    custom: "自由光阑",
+  };
+  const labels = {
+    diameter: "孔径",
+    width: "缝宽",
+    spacing: "缝间距",
+    wavelength: "波长",
+    distance: "屏距",
+    rotation: "旋转角",
+    count: "缝数",
+    height: "缝高",
+    fieldWidth: "观察视野",
+  };
+  const units = {
+    diameter: "mm",
+    width: "mm",
+    spacing: "mm",
+    wavelength: "nm",
+    distance: "m",
+    rotation: "°",
+    count: "",
+    height: "mm",
+    fieldWidth: "mm",
+  };
+  const physicalKeys = [
+    "kind",
+    "diameter",
+    "width",
+    "spacing",
+    "wavelength",
+    "distance",
+    "rotation",
+    "count",
+    "height",
+    "fieldWidth",
+  ];
+  function signature(snapshot) {
+    return JSON.stringify(
+      physicalKeys
+        .map((key) => snapshot.parameters[key])
+        .concat(snapshot.customRevision),
+    );
+  }
+  function feature(p) {
+    const scale = p.wavelength * p.distance * 0.001;
+    if (p.kind === "circle")
+      return {
+        label: "第一暗环半径",
+        value: (1.219669891 * scale) / p.diameter,
+        formula: "r₁ ≈ 1.22 λL / D",
+        highlight: "ring",
+      };
+    if (p.kind === "single")
+      return {
+        label: "中央主极大半宽",
+        value: scale / p.width,
+        formula: "u₁ = λL / a",
+        highlight: "minima",
+      };
+    if (["double", "grating"].includes(p.kind))
+      return {
+        label: "干涉因子周期",
+        value: scale / p.spacing,
+        formula: "Δu = λL / d",
+        highlight: "period",
+      };
+    return null;
+  }
+  function describe(snapshot) {
+    const p = snapshot.parameters;
+    return (
+      `${names[p.kind]} · ${p.wavelength} nm · ${p.distance} m` +
+      (p.kind === "circle" ? ` · D ${p.diameter.toFixed(2)} mm` : "")
+    );
+  }
+  function guidance(snapshot, intent, previous) {
+    const p = snapshot.parameters,
+      f = feature(p);
+    let text;
+    if (intent === "change") {
+      if (!previous)
+        return {
+          text: "还没有可比较的参数变化。先调整一个光学参数，再点“分析刚才的变化”。",
+        };
+      const before = previous.parameters;
+      const changes = physicalKeys.filter((key) => p[key] !== before[key]);
+      text = changes
+        .map((key) =>
+          key === "kind"
+            ? `实验：${names[before.kind]} → ${names[p.kind]}`
+            : `${labels[key]}：${before[key]} → ${p[key]} ${units[key]}`,
+        )
+        .join("；");
+      if (!changes.length)
+        text = "光学参数相同，自由光阑的透光区域发生了变化。";
+      const old = feature(before);
+      if (f && old && p.kind === before.kind)
+        text += `。${f.label}由 ${old.value.toFixed(2)} mm 变为 ${f.value.toFixed(2)} mm（${(f.value / old.value).toFixed(2)} 倍）。${f.formula}。`;
+      else text += "。可以保存对照，在相同物理坐标下比较图案与截面。";
+    } else if (intent === "measure") {
+      const marks = snapshot.marks;
+      if (marks.length < 2)
+        return {
+          text: `目前有 ${marks.length} 个测点。请在光屏或光强截面上选位置，点“记录此位置”，记录至少两点后再检查。`,
+        };
+      const a = marks[marks.length - 2],
+        b = marks[marks.length - 1];
+      const dx = b.x - a.x,
+        dy = b.y - a.y;
+      text = `最近两点的水平间距为 ${Math.abs(dx).toFixed(3)} mm，竖直间距为 ${Math.abs(dy).toFixed(3)} mm；相对光强分别为 ${a.intensity.toFixed(4)}、${b.intensity.toFixed(4)}。`;
+      if (p.kind === "circle")
+        text += ` 第一暗环的理论半径为 ${f.value.toFixed(2)} mm。测半径需选中心和第一暗环；测两侧暗环得到的是直径。两点间距为 ${Math.hypot(dx, dy).toFixed(3)} mm，不能仅凭间距自动判定点位正确。`;
+      else if (f) {
+        const angle = (p.rotation * Math.PI) / 180;
+        const projected = Math.abs(dx * Math.cos(angle) + dy * Math.sin(angle));
+        text += ` 沿光阑宽度对应方向的投影间距为 ${projected.toFixed(3)} mm，理论${f.label}为 ${f.value.toFixed(2)} mm。先确认测点对应的级次，再判断误差；任意两点不一定是相邻条纹。`;
+      } else
+        text += " 自由光阑没有统一的条纹间距公式，应结合图案和截面判断点位。";
+    } else {
+      const descriptions = {
+        circle:
+          "中央亮斑与同心环来自圆孔不同位置透射光的相干叠加。孔越小，衍射扩展越明显。",
+        single:
+          "中央主极大两侧出现明暗带；缝宽越小，沿对应方向的光斑越宽。有限缝高也会产生另一方向的衍射。",
+        double:
+          "两条缝的干涉形成细条纹，单缝衍射包络调节这些条纹的强弱。缝间距控制干涉因子的周期，缝宽控制包络宽度。",
+        grating:
+          "多条缝相干叠加形成尖锐主峰。增加缝数会使主峰变窄；主极大的位置还受单缝衍射包络与缺级影响。",
+        custom:
+          "图案来自自由光阑透射函数的二维傅里叶变换。细小结构往往带来更宽的角分布；需要结合具体形状分析。",
+      };
+      text = descriptions[p.kind];
+      if (f)
+        text += ` 当前${f.label}为 ${f.value.toFixed(2)} mm，${f.formula}。`;
+      if (p.rotation && p.kind !== "circle")
+        text += ` 当前旋转 ${p.rotation}°，公式中的 u 沿图案对应的旋转方向，并非固定水平 x。`;
+      text += " 显示增益只改变画面亮度，测量使用线性 I / I(0)。";
+    }
+    if (snapshot.metrics.fresnelNumber > 0.1)
+      text +=
+        " 当前远场近似条件偏弱，应优先增大屏距或缩小光阑，再解释远场结果。";
+    if (snapshot.metrics.area === 0)
+      return { text: "光阑没有透光区域，光屏为零光强。请先绘制透光部分。" };
+    return { text, highlight: f ? f.highlight : null };
+  }
+  const challenges = [
+    {
+      id: "circle-diameter",
+      kicker: "任务 01 / 03 · 圆孔衍射",
+      prompt: "保持波长和屏距不变，将孔径从 0.32 mm 增大到 0.64 mm，第一暗环半径如何变化？",
+      presetHint: "独立预设：圆孔 · 532 nm · 10 m。运行时自动切换到此基准。",
+      runningText: "正在建立 0.32 mm 圆孔基准，再将孔径加倍…",
+      baseline: {
+        kind: "circle",
+        diameter: 0.32,
+        wavelength: 532,
+        distance: 10,
+        rotation: 0,
+        fieldWidth: 200,
+      },
+      patch: { diameter: 0.64 },
+      choices: [
+        { value: "smaller", label: "缩小为一半" },
+        { value: "larger", label: "增大为两倍" },
+        { value: "same", label: "保持不变" },
+      ],
+      correctPrediction: "smaller",
+      rightText: "预测正确：第一暗环半径缩小为一半。",
+      wrongText: "这次预测与实验结果不同：孔径增大后，第一暗环半径缩小为一半。",
+      reasonLegend: "追问：哪个关系解释了刚才的现象？",
+      reasons: [
+        { value: "inverse", label: "r₁ 与 λL / D 成正比" },
+        { value: "direct", label: "r₁ 与孔径 D 成正比" },
+        { value: "gain", label: "显示增益改变了暗环位置" },
+      ],
+      correctReason: "inverse",
+      reasonRight: "解释正确。r₁ ≈ 1.22 λL / D，孔径加倍，半径减半。",
+      reasonWrong: "再想一想：波长和屏距保持不变，D 在分母上；增大 D 会让 r₁ 变小。显示增益只影响亮度。可以修改解释再提交。",
+      topic: "孔径反比律",
+    },
+    {
+      id: "double-spacing",
+      kicker: "任务 02 / 03 · 双缝干涉",
+      prompt: "保持波长、屏距和缝宽不变，将双缝间距 d 从 0.30 mm 减半到 0.15 mm，条纹间距如何变化？",
+      presetHint: "独立预设：双缝 · a = 0.08 mm · 532 nm · 10 m。",
+      runningText: "正在建立 d = 0.30 mm 双缝基准，再将缝间距减半…",
+      baseline: {
+        kind: "double",
+        width: 0.08,
+        spacing: 0.3,
+        height: 0.48,
+        wavelength: 532,
+        distance: 10,
+        rotation: 0,
+        fieldWidth: 200,
+      },
+      patch: { spacing: 0.15 },
+      choices: [
+        { value: "larger", label: "增大为两倍（条纹变疏）" },
+        { value: "smaller", label: "缩小为一半（条纹变密）" },
+        { value: "same", label: "保持不变" },
+      ],
+      correctPrediction: "larger",
+      rightText: "预测正确：缝间距减半后，干涉条纹间距增大为两倍（条纹明显变疏）。",
+      wrongText: "与实验结果不同：双缝间距 d 减半后，条纹间距增大为两倍，条纹更稀疏。",
+      reasonLegend: "追问：双缝干涉条纹周期与缝间距 d 的关系是？",
+      reasons: [
+        { value: "inverse", label: "Δu = λL / d，与缝间距 d 成反比" },
+        { value: "direct", label: "Δu 与缝间距 d 成正比" },
+        { value: "width", label: "仅由单缝缝宽 a 决定" },
+      ],
+      correctReason: "inverse",
+      reasonRight: "解释正确。Δu = λL / d，d 减半使相邻亮纹间距加倍；缝宽 a 只控制外部衍射包络。",
+      reasonWrong: "注意干涉周期公式 Δu = λL / d：d 在分母上，d 越小条纹越疏；a 决定的是包络宽度而非干涉周期。",
+      topic: "双缝干涉周期",
+    },
+    {
+      id: "wavelength-shift",
+      kicker: "任务 03 / 03 · 波长缩放",
+      prompt: "保持圆孔孔径 0.32 mm 和屏距 10 m 不变，将 532 nm 绿光换成 650 nm 红光，第一暗环半径如何变化？",
+      presetHint: "独立预设：圆孔 D = 0.32 mm · 10 m · 532 → 650 nm。",
+      runningText: "正在建立 532 nm 绿光基准，再切换为 650 nm 红光…",
+      baseline: {
+        kind: "circle",
+        diameter: 0.32,
+        wavelength: 532,
+        distance: 10,
+        rotation: 0,
+        fieldWidth: 200,
+      },
+      patch: { wavelength: 650 },
+      choices: [
+        { value: "larger", label: "变大（约 1.22 倍）" },
+        { value: "smaller", label: "变小" },
+        { value: "same", label: "颜色改变但大小不变" },
+      ],
+      correctPrediction: "larger",
+      rightText: "预测正确：红光波长更长，第一暗环半径按 650/532 ≈ 1.22 倍放大。",
+      wrongText: "与实验结果不同：红光波长大于绿光，衍射角更大，第一暗环半径明显变大。",
+      reasonLegend: "追问：为何红光衍射光斑比绿光更宽？",
+      reasons: [
+        { value: "direct", label: "r₁ ≈ 1.22 λL / D，与波长 λ 成正比" },
+        { value: "inverse", label: "r₁ 与波长 λ 成反比" },
+        { value: "color", label: "人眼对红光更敏感导致的视觉错觉" },
+      ],
+      correctReason: "direct",
+      reasonRight: "解释正确。远场衍射尺度与波长 λ 成正比，红光（650 nm）衍射扩展大于绿光（532 nm）和蓝光（450 nm）。",
+      reasonWrong: "观察公式 r₁ ≈ 1.22 λL / D：波长 λ 在分子上，λ 越大衍射图案越宽，并非视觉错觉。",
+      topic: "波长正比缩放",
+    },
+  ];
+
+  function clampStep(val, min, max, step) {
+    const clamped = Math.max(min, Math.min(max, val));
+    return Number((Math.round(clamped / step) * step).toFixed(4));
+  }
+
+  function parseNaturalPlan(snapshot, message) {
+    const q = String(message || "").trim();
+    const p = snapshot.parameters;
+    if (/(为什么|为何|会怎样|会怎么|怎么变|如何变化|吗[？?]?$|[？?]$)/.test(q)) {
+      return null;
+    }
+    if (!/(调到|设为|改成|改为|换成|切换|变为|加倍|翻倍|减半|缩小一半|拉远|拉近|旋转\s*-?\d|看看|对比一下|试一下)/.test(q)) {
+      return null;
+    }
+
+    const patch = {};
+    const diffs = [];
+
+    // 1. 实验类型切换
+    if (/(切|换|改).*双缝/.test(q) && p.kind !== "double") {
+      patch.kind = "double";
+      diffs.push(`实验：${names[p.kind]} → 双缝干涉`);
+    } else if (/(切|换|改).*单缝/.test(q) && p.kind !== "single") {
+      patch.kind = "single";
+      diffs.push(`实验：${names[p.kind]} → 单缝衍射`);
+    } else if (/(切|换|改).*光栅/.test(q) && p.kind !== "grating") {
+      patch.kind = "grating";
+      diffs.push(`实验：${names[p.kind]} → 多缝光栅`);
+    } else if (/(切|换|改).*圆孔/.test(q) && p.kind !== "circle") {
+      patch.kind = "circle";
+      diffs.push(`实验：${names[p.kind]} → 圆孔衍射`);
+    }
+    const targetKind = patch.kind || p.kind;
+
+    // 2. 孔径调节
+    const dNum = q.match(/(?:孔径|直径|D)\s*(?:调到|设为|改为|改成|变为|=|为)?\s*(\d+(?:\.\d+)?)/i);
+    if (dNum) {
+      const to = clampStep(Number(dNum[1]), 0.08, 0.7, 0.01);
+      if (targetKind !== "circle") {
+        patch.kind = "circle";
+        diffs.push(`实验：${names[p.kind]} → 圆孔衍射`);
+      }
+      patch.diameter = to;
+      diffs.push(`孔径：${p.diameter.toFixed(2)} → ${to.toFixed(2)} mm`);
+    } else if (/(孔径|直径).*(加倍|翻倍|增大.*两倍)/.test(q)) {
+      const to = clampStep(p.diameter * 2, 0.08, 0.7, 0.01);
+      if (targetKind !== "circle") {
+        patch.kind = "circle";
+        diffs.push(`实验：${names[p.kind]} → 圆孔衍射`);
+      }
+      patch.diameter = to;
+      diffs.push(`孔径：${p.diameter.toFixed(2)} → ${to.toFixed(2)} mm`);
+    } else if (/(孔径|直径).*(减半|缩小.*一半)/.test(q)) {
+      const to = clampStep(p.diameter / 2, 0.08, 0.7, 0.01);
+      if (targetKind !== "circle") {
+        patch.kind = "circle";
+        diffs.push(`实验：${names[p.kind]} → 圆孔衍射`);
+      }
+      patch.diameter = to;
+      diffs.push(`孔径：${p.diameter.toFixed(2)} → ${to.toFixed(2)} mm`);
+    }
+
+    // 3. 缝间距调节
+    const sNum = q.match(/(?:缝间距|间距|d)\s*(?:调到|设为|改为|改成|变为|=|为)?\s*(\d+(?:\.\d+)?)/i);
+    if (sNum) {
+      const to = clampStep(Number(sNum[1]), 0.12, 0.5, 0.005);
+      if (!["double", "grating"].includes(patch.kind || p.kind)) {
+        patch.kind = "double";
+        diffs.push(`实验：${names[p.kind]} → 双缝干涉`);
+      }
+      patch.spacing = to;
+      diffs.push(`缝间距：${p.spacing.toFixed(3)} → ${to.toFixed(3)} mm`);
+    } else if (/(缝间距|间距).*(减半|缩小.*一半)/.test(q)) {
+      const to = clampStep(p.spacing / 2, 0.12, 0.5, 0.005);
+      if (!["double", "grating"].includes(patch.kind || p.kind)) {
+        patch.kind = "double";
+        diffs.push(`实验：${names[p.kind]} → 双缝干涉`);
+      }
+      patch.spacing = to;
+      diffs.push(`缝间距：${p.spacing.toFixed(3)} → ${to.toFixed(3)} mm`);
+    } else if (/(缝间距|间距).*(加倍|翻倍)/.test(q)) {
+      const to = clampStep(p.spacing * 2, 0.12, 0.5, 0.005);
+      if (!["double", "grating"].includes(patch.kind || p.kind)) {
+        patch.kind = "double";
+        diffs.push(`实验：${names[p.kind]} → 双缝干涉`);
+      }
+      patch.spacing = to;
+      diffs.push(`缝间距：${p.spacing.toFixed(3)} → ${to.toFixed(3)} mm`);
+    }
+
+    // 4. 缝宽调节
+    const wNum = q.match(/(?:缝宽|a)\s*(?:调到|设为|改为|改成|变为|=|为)?\s*(\d+(?:\.\d+)?)/i);
+    if (wNum) {
+      const to = clampStep(Number(wNum[1]), 0.02, 0.16, 0.005);
+      if (!["single", "double", "grating"].includes(patch.kind || p.kind)) {
+        patch.kind = "single";
+        diffs.push(`实验：${names[p.kind]} → 单缝衍射`);
+      }
+      patch.width = to;
+      diffs.push(`缝宽：${p.width.toFixed(3)} → ${to.toFixed(3)} mm`);
+    }
+
+    // 5. 波长 / 颜色切换
+    const waveNum = q.match(/(?:波长|λ)\s*(?:调到|设为|改为|改成|变为|=|为)?\s*(\d{3})/i);
+    if (waveNum) {
+      const to = clampStep(Number(waveNum[1]), 400, 700, 1);
+      patch.wavelength = to;
+      diffs.push(`波长：${p.wavelength} → ${to} nm`);
+    } else if (/(换成|改为|改成|切换.*|用)红光/.test(q) && p.wavelength !== 650) {
+      patch.wavelength = 650;
+      diffs.push(`波长：${p.wavelength} → 650 nm（红光）`);
+    } else if (/(换成|改为|改成|切换.*|用)蓝光/.test(q) && p.wavelength !== 450) {
+      patch.wavelength = 450;
+      diffs.push(`波长：${p.wavelength} → 450 nm（蓝光）`);
+    } else if (/(换成|改为|改成|切换.*|用)绿光/.test(q) && p.wavelength !== 532) {
+      patch.wavelength = 532;
+      diffs.push(`波长：${p.wavelength} → 532 nm（绿光）`);
+    }
+
+    // 6. 屏距调节
+    const lNum = q.match(/(?:屏距|距离|L)\s*(?:拉远到|拉近到|调到|设为|改为|改成|变为|=|为)?\s*(\d+(?:\.\d+)?)/i);
+    if (lNum) {
+      const to = clampStep(Number(lNum[1]), 5, 30, 0.5);
+      patch.distance = to;
+      diffs.push(`屏距：${p.distance.toFixed(1)} → ${to.toFixed(1)} m`);
+    } else if (/(屏距|距离).*(加倍|翻倍|拉远)/.test(q)) {
+      const to = clampStep(p.distance * 2, 5, 30, 0.5);
+      patch.distance = to;
+      diffs.push(`屏距：${p.distance.toFixed(1)} → ${to.toFixed(1)} m`);
+    }
+
+    // 7. 旋转角度
+    const rNum = q.match(/(?:旋转|转到|倾斜)\s*(-?\d+)\s*(?:度|°)?/);
+    if (rNum) {
+      const to = clampStep(Number(rNum[1]), -90, 90, 1);
+      patch.rotation = to;
+      diffs.push(`旋转角：${p.rotation}° → ${to}°`);
+    }
+
+    if (!Object.keys(patch).length) return null;
+    return {
+      title: "自然语言实验操作卡",
+      patch,
+      diffText: diffs.join(" · "),
+      snapshot,
+    };
+  }
+
+  function answerQuestion(snapshot, message, previous) {
+    const p = snapshot.parameters;
+    const f = feature(p);
+    const q = String(message || "").trim();
+    if (!q) return guidance(snapshot, "explain", previous);
+    if (snapshot.metrics.area === 0) {
+      return {
+        text: "当前光阑没有透光区域，光屏光强为零。请先在自由绘制模式下画出白色透光区域，或切换到标准光阑后再继续提问。",
+      };
+    }
+
+    // 0. 自然语言实验操控解析（先预览操作卡，由用户点击确认执行）
+    const customPlan = parseNaturalPlan(snapshot, q);
+    if (customPlan) {
+      return {
+        text: `已识别你的实验操作意图：${customPlan.diffText}。点击下方按钮即可保存当前实验为虚线基准，并自动执行新参数仿真对比。`,
+        customPlan,
+      };
+    }
+
+    const canPlan = (id) => {
+      try {
+        makePlan(snapshot, id);
+        return id;
+      } catch {
+        return null;
+      }
+    };
+    const farFieldNote =
+      snapshot.metrics.fresnelNumber > 0.1
+        ? ` 另外注意当前菲涅耳数 Nꜰ = ${snapshot.metrics.fresnelNumber.toFixed(4)} > 0.1，远场近似偏差可能增大，建议增大屏距或缩小光阑。`
+        : "";
+
+    // 1. 变化分析
+    if (/(刚才|刚刚|变化|改了什么|改变了|前后对比|有什么不同)/.test(q)) {
+      return guidance(snapshot, "change", previous);
+    }
+
+    // 2. 显示增益 / 亮度 / 线性光强（优先于“测量”，避免“增益影响测量吗”误路由）
+    if (/(增益|亮度|太暗|看不清|旁瓣|归一化|线性|I\(0\))/i.test(q)) {
+      return {
+        text: `显示增益（当前 ${p.gain.toFixed(1)}）使用对数映射来拉亮微弱的次级旁瓣，方便肉眼和投影观察；它不会改变物理规律、暗纹位置，也不会影响探针的线性相对光强 I / I(0) 读数和导出数据。可在光屏右上角“显示设置”中调节。`,
+      };
+    }
+
+    // 3. 测量与探针
+    if (/(测量|测点|探针|检查.*测|怎么测|如何测|间距是多少)/.test(q)) {
+      if (snapshot.marks.length >= 2) {
+        return guidance(snapshot, "measure", previous);
+      }
+      const target = f
+        ? `当前理论${f.label}为 ${f.value.toFixed(2)} mm（${f.formula}）。`
+        : "自由光阑可直接在截面上读取峰谷位置。";
+      return {
+        text: `点击上方“测量”按钮展开探针面板，在光屏或截面曲线上点击想要的位置（方向键可微调），依次点击“记录此位置”记录至少两个点，即可自动计算 Δx、Δy 并让我帮你核对。${target}${farFieldNote}`,
+        highlight: f ? f.highlight : null,
+      };
+    }
+
+    // 3. 波长与颜色
+    if (/(波长|颜色|红光|绿光|蓝光|紫光|单色|λ|lambda)/i.test(q)) {
+      const ratio = (650 / 532).toFixed(2);
+      const currentInfo = f
+        ? `当前 λ = ${p.wavelength} nm，理论${f.label}为 ${f.value.toFixed(2)} mm（${f.formula}）。`
+        : `当前波长 λ = ${p.wavelength} nm。`;
+      return {
+        text: `在夫琅禾费远场衍射中，图案的横向尺度与波长 λ 成正比。波长越长（如红光 650 nm 相对绿光 532 nm 约大 ${ratio} 倍），衍射角越大、条纹或光斑越宽；蓝紫光则更紧凑。${currentInfo}你可以点击左侧“${p.wavelength} nm · ${p.distance.toFixed(1)} m”摘要切换波长，或直接运行绿光换红光对照。${farFieldNote}`,
+        highlight: f ? f.highlight : null,
+        planId: canPlan("wavelength"),
+      };
+    }
+
+    // 4. 屏距 L
+    if (/(屏距|距离|拉远|拉近|离屏|观察屏.*远|\bL\b)/.test(q)) {
+      const currentInfo = f
+        ? `当前 L = ${p.distance.toFixed(1)} m，理论${f.label}为 ${f.value.toFixed(2)} mm（${f.formula}）。`
+        : `当前屏距 L = ${p.distance.toFixed(1)} m。`;
+      return {
+        text: `衍射图案的线度与屏距 L 成正比：把观察屏拉远一倍，角分布不变，但屏上条纹间距或暗环半径会放大一倍；同时菲涅耳数 Nꜰ = r² / (λL) 减小，远场近似更准确。${currentInfo}${farFieldNote}`,
+        highlight: f ? f.highlight : null,
+      };
+    }
+
+    // 5. 孔径 / 缝宽与反比关系（含艾里斑）
+    if (/(孔径|孔越|圆孔|小孔|艾里斑|airy|缝宽|缝越|窄|宽|反比|光斑.*大|光斑.*小)/i.test(q)) {
+      if (p.kind === "circle") {
+        return {
+          text: `圆孔衍射的远场图案是光阑的二维傅里叶变换，空间尺度与角频谱成反比：孔径 D 越小，光波受限越强，衍射发散角越大，艾里斑中央亮斑和暗环就越大。公式为 r₁ ≈ 1.22 λL / D，当前 D = ${p.diameter.toFixed(2)} mm，第一暗环半径为 ${f.value.toFixed(2)} mm。拖动左侧“孔径 D”滑块，或点击下方按钮把孔径加倍做对照，就能直观看到半径减半。${farFieldNote}`,
+          highlight: "ring",
+          planId: canPlan("diameter"),
+        };
+      }
+      if (p.kind === "single") {
+        return {
+          text: `单缝衍射中，中央主极大半宽 u₁ = λL / a 与缝宽 a 成反比：缝越窄，衍射扩展越明显，中央亮纹反而越宽。当前缝宽 a = ${p.width.toFixed(3)} mm，理论中央主极大半宽为 ${f.value.toFixed(2)} mm。${farFieldNote}`,
+          highlight: "minima",
+        };
+      }
+      if (p.kind === "double" || p.kind === "grating") {
+        return {
+          text: `在${names[p.kind]}中，缝宽 a = ${p.width.toFixed(3)} mm 控制的是外部“单缝衍射包络”的宽度（a 越小，包络越宽，能看到的干涉条纹越多）；而条纹本身的周期则由缝间距 d = ${p.spacing.toFixed(3)} mm 决定（Δu = λL / d = ${f.value.toFixed(2)} mm）。${farFieldNote}`,
+          highlight: "period",
+          planId: canPlan("spacing"),
+        };
+      }
+      return {
+        text: `衍射图案与光阑几何尺度成反比关系：在自由光阑中，你画出的透光细节越细小，远场频谱展宽就越明显。${farFieldNote}`,
+      };
+    }
+
+    // 6. 缝间距 / 双缝 / 条纹疏密 / 缺级
+    if (/(缝间距|间距|双缝|条纹|疏|密|缺级|包络)/.test(q)) {
+      if (p.kind === "double" || p.kind === "grating") {
+        const ratio = (p.spacing / p.width).toFixed(2);
+        return {
+          text: `${names[p.kind]}的干涉条纹周期满足 Δu = λL / d：缝间距 d 增大时条纹变密，d 减小时条纹变疏。当前 d = ${p.spacing.toFixed(3)} mm、a = ${p.width.toFixed(3)} mm（d / a ≈ ${ratio}），干涉因子周期为 ${f.value.toFixed(2)} mm；当干涉极大恰好落在单缝衍射暗纹位置时会出现“缺级”。${farFieldNote}`,
+          highlight: "period",
+          planId: canPlan("spacing"),
+        };
+      }
+      return {
+        text: `干涉条纹间距 Δu = λL / d 适用于双缝或多缝光栅。当前是${names[p.kind]}，你可以点击左上角实验下拉切换到“双缝干涉”或“多缝光栅”，拖动缝间距 d 观察条纹疏密变化。${farFieldNote}`,
+        highlight: f ? f.highlight : null,
+      };
+    }
+
+    // 7. 光栅 / 狭缝数 N
+    if (/(光栅|缝数|狭缝数|主极大|次极大|锐利|变尖)/.test(q)) {
+      const extra =
+        p.kind === "grating"
+          ? `当前为 ${p.count} 缝光栅（d = ${p.spacing.toFixed(3)} mm），相邻主极大间距 Δu = ${f.value.toFixed(2)} mm。`
+          : `当前是${names[p.kind]}，切换到“多缝光栅”后可在“更多光阑参数”中调节狭缝数量 N（3~6）。`;
+      return {
+        text: `多缝光栅中，保持缝间距 d 不变而增加狭缝数 N 时，主极大的位置不变（仍为 Δu = λL / d），但主极大峰值宽度按 1 / N 变窄、更锐利，相邻主极大之间会出现 N - 2 个微弱的次极大。${extra}${farFieldNote}`,
+        highlight: f ? f.highlight : null,
+      };
+    }
+
+    // 8. 旋转角度
+    if (/(旋转|角度|倾斜|转.*度|方向)/.test(q)) {
+      return {
+        text:
+          p.kind === "circle"
+            ? `圆孔具有旋转对称性，因此旋转光阑不会改变远场艾里斑图案。如果切换到单缝、双缝或光栅，旋转角度 θ 会使远场衍射图案同步旋转 θ。${farFieldNote}`
+            : `二维傅里叶变换具有旋转不变性：光阑旋转 ${p.rotation}°，远场观察屏上的衍射图案也会同步旋转 ${p.rotation}°，且条纹垂直于狭缝长边方向。你可以在左侧“更多光阑参数”里拖动旋转角度观察。${farFieldNote}`,
+        highlight: f ? f.highlight : null,
+      };
+    }
+
+    // 10. 菲涅耳数 / 远场模型 / FFT / 仿真说明
+    if (/(菲涅耳|远场|夫琅禾费|近似|阈值|FFT|傅里叶|仿真|原理|公式|模型)/i.test(q)) {
+      const fText = f ? `当前关键公式为 ${f.formula}（${f.label} = ${f.value.toFixed(2)} mm）。` : "";
+      return {
+        text: `本实验采用标量、傍轴、夫琅禾费远场近似：光屏光强正比于光阑透射函数二维傅里叶变换的模平方。标准光阑用解析式直接计算，自由绘制用 256×256 光阑与 1024×1024 零填充 FFT 计算，全部数据均为本地仿真。当前菲涅耳数 Nꜰ = ${snapshot.metrics.fresnelNumber.toFixed(4)}（教学提示阈值为 Nꜰ ≤ 0.1）。${fText}`,
+        highlight: f ? f.highlight : null,
+      };
+    }
+
+    // 11. 自由绘制
+    if (/(自由绘制|手绘|画笔|自定义|自己画)/.test(q)) {
+      return {
+        text: `点击左侧“自由绘制 →”或实验下拉里的“自由绘制光阑”，即可展开大画布并使用画笔、橡皮、撤销功能（也支持方向键移动、空格绘制）。白色区域表示透光，程序会用二维 FFT 实时计算该任意形状光阑的远场衍射图案。`,
+      };
+    }
+
+    // 12. 问候 / 功能介绍 / 使用帮助
+    if (/(你好|您好|hello|hi|帮我做什么|能做什么|有什么功能|怎么用|怎么操作|怎么玩|推荐.*实验)/i.test(q)) {
+      const currentDesc = describe(snapshot);
+      return {
+        text: `你好！我是你的光学实验助教（当前实验：${currentDesc}），可以帮你做四件事：\n1. 物理答疑：直接问“为什么孔越小光斑越大”“红光和蓝光有什么区别”等问题；\n2. 一句话调参对照：直接输入或语音说“把孔径调到 0.5 mm”“双缝间距减半对比”“换成红光看看”；\n3. 光屏标注与测量核对：标出理论暗环/条纹周期，并核对你记录的测点间距；\n4. 预测挑战：切换到上方“预测挑战”完成三关阶梯测试并生成评估报告。`,
+        highlight: f ? f.highlight : null,
+      };
+    }
+
+    // 13. 解释当前图案
+    if (/(解释|当前图案|这是什么|看到什么|帮我.*看)/.test(q)) {
+      return guidance(snapshot, "explain", previous);
+    }
+
+    // 13. 兜底：结合当前实验快照诚实引导
+    const summary = f
+      ? `当前为${describe(snapshot)}，理论${f.label}为 ${f.value.toFixed(2)} mm（${f.formula}）。`
+      : `当前为${describe(snapshot)}。`;
+    return {
+      text: `我目前运行在本地物理规则模式下（尚未接入云端大模型），暂时无法完整理解“${q}”的泛化语义。\n${summary}\n你可以直接用自然语言问我：\n· 为什么孔/缝越小，光斑或条纹越宽？\n· 改变波长、屏距、缝间距或旋转角度会怎样？\n· 显示增益、菲涅耳数或测量探针怎么看？`,
+      highlight: f ? f.highlight : null,
+    };
+  }
+  function makePlan(snapshot, id) {
+    const p = snapshot.parameters;
+    if (id === "diameter") {
+      if (p.kind !== "circle")
+        throw new Error("这条指令需要圆孔实验。请先在左侧选择“圆孔”。");
+      if (p.diameter * 2 > 0.7 + 1e-9)
+        throw new Error(
+          "孔径加倍后超过 0.70 mm。请先把孔径调至 0.35 mm 或更小。",
+        );
+      return {
+        id,
+        key: "diameter",
+        from: p.diameter,
+        to: Number((p.diameter * 2).toFixed(3)),
+        title: "圆孔直径加倍",
+        snapshot,
+      };
+    }
+    if (id === "spacing") {
+      if (p.kind !== "double")
+        throw new Error("这条指令需要双缝实验。请先在左侧选择“双缝”。");
+      const to = p.spacing / 2;
+      if (to < p.width + 0.01 - 1e-9)
+        throw new Error("减半后两缝太近，请先减小缝宽或增大缝间距。");
+      if (Math.abs(to / 0.005 - Math.round(to / 0.005)) > 1e-6)
+        throw new Error(
+          "减半结果不在 0.005 mm 的调节步长上。请将缝间距设为 0.30 mm 等可精确减半的数值。",
+        );
+      return {
+        id,
+        key: "spacing",
+        from: p.spacing,
+        to,
+        title: "双缝间距减半",
+        snapshot,
+      };
+    }
+    if (id === "wavelength") {
+      if (p.wavelength !== 532)
+        throw new Error("先将波长设为 532 nm，建立绿光基准后再切换为红光。");
+      return {
+        id,
+        key: "wavelength",
+        from: 532,
+        to: 650,
+        title: "绿光换成红光",
+        snapshot,
+      };
+    }
+    throw new Error("未识别的实验指令。");
+  }
+  function comparisonText(before, after) {
+    const a = feature(before.parameters),
+      b = feature(after.parameters);
+    if (!a || !b)
+      return "对照已完成。原实验保存为虚线，当前实验为实线；请在相同坐标下比较光强分布。";
+    return `${b.label}：${a.value.toFixed(2)} → ${b.value.toFixed(2)} mm（${(b.value / a.value).toFixed(2)} 倍）。下方截面中，虚线为改变前，实线为改变后。${b.formula}；读数来自远场模型。`;
+  }
+  function evaluatePrediction(value, challengeIndex = 0) {
+    const item = challenges[challengeIndex] || challenges[0];
+    const valid = item.choices.map((c) => c.value);
+    if (!valid.includes(value)) throw new Error("请先选择预测。");
+    const correct = value === item.correctPrediction;
+    return {
+      correct,
+      text: correct ? item.rightText : item.wrongText,
+    };
+  }
+  function evaluateReason(reasonValue, predictionValue, challengeIndex = 0) {
+    const item = challenges[challengeIndex] || challenges[0];
+    const correct = reasonValue === item.correctReason;
+    const predRight = predictionValue === item.correctPrediction;
+    return {
+      correct,
+      text: correct
+        ? `${item.reasonRight}${predRight ? " 本关预测与原理解释均一次掌握。" : " 你已结合实验曲线修正了初始直觉。"}`
+        : item.reasonWrong,
+    };
+  }
+  function assessmentSummary(records) {
+    const total = challenges.length;
+    const completed = records.filter((r) => r && r.done).length;
+    const firstTry = records.filter((r) => r && r.done && r.predictionCorrect).length;
+    const missedTopics = challenges
+      .filter((_, i) => records[i]?.done && !records[i]?.predictionCorrect)
+      .map((c) => c.topic);
+    const review =
+      missedTopics.length === 0
+        ? "三项核心物理规律（孔径反比、双缝周期、波长缩放）预测与推导全部准确，可进一步在自由绘制模式探索二维傅里叶变换！"
+        : `你在「${missedTopics.join("、")}」上通过对照实验修正了直觉，建议结合截面虚实线再次巩固反比与正比关系。`;
+    return {
+      completed,
+      total,
+      firstTry,
+      text: `已完成全部 ${completed}/${total} 关评估（初始预测正确 ${firstTry}/${total}）。${review}`,
+    };
+  }
+  const api = {
+    names,
+    labels,
+    units,
+    challenges,
+    signature,
+    feature,
+    describe,
+    guidance,
+    parseNaturalPlan,
+    answerQuestion,
+    makePlan,
+    comparisonText,
+    evaluatePrediction,
+    evaluateReason,
+    assessmentSummary,
+  };
+  root.AssistantCore = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(globalThis);
+
+</script>
+    <script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const Core = AssistantCore;
+  let previous = null,
+    latest = null,
+    plan = null,
+    controller = null;
+  let provider = null,
+    operationRunning = false,
+    prediction = null;
+  let challengeComplete = false;
+  let currentLevel = 0;
+  let voiceSpeak = false;
+  const challengeRecords = Core.challenges.map(() => ({
+    done: false,
+    predictionCorrect: false,
+  }));
+  const history = [];
+  const wide = matchMedia("(min-width: 1280px)");
+
+  function openAssistant(open, focus = true) {
+    $("assistantPanel").hidden = !open;
+    document.body.classList.toggle("assistant-open", open);
+    $("assistantToggle").setAttribute("aria-expanded", String(open));
+    if (focus) (open ? $("closeAssistant") : $("assistantToggle")).focus();
+    if (open && !wide.matches)
+      $("assistantPanel").scrollIntoView({ block: "start", behavior: "auto" });
+  }
+  $("assistantToggle").addEventListener("click", () =>
+    openAssistant($("assistantPanel").hidden),
+  );
+  $("closeAssistant").addEventListener("click", () => openAssistant(false));
+  $("assistantPanel").addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      openAssistant(false);
+    }
+  });
+  function selectTab(name) {
+    document.querySelectorAll("[data-assistant-tab]").forEach((button) => {
+      const active = button.dataset.assistantTab === name;
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+      $(button.getAttribute("aria-controls")).hidden = !active;
+    });
+  }
+  const tabs = [...document.querySelectorAll("[data-assistant-tab]")];
+  tabs.forEach((button, index) => {
+    button.addEventListener("click", () =>
+      selectTab(button.dataset.assistantTab),
+    );
+    button.addEventListener("keydown", (event) => {
+      const offsets = {
+        ArrowRight: 1,
+        ArrowLeft: -1,
+        Home: -index,
+        End: tabs.length - 1 - index,
+      };
+      if (!(event.key in offsets)) return;
+      event.preventDefault();
+      const next =
+        tabs[(index + offsets[event.key] + tabs.length) % tabs.length];
+      selectTab(next.dataset.assistantTab);
+      next.focus();
+    });
+  });
+  function refresh() {
+    const snapshot = LightLab.getSnapshot();
+    if (snapshot) {
+      if (latest && Core.signature(snapshot) !== Core.signature(latest))
+        previous = latest;
+      latest = snapshot;
+      $("assistantContext").textContent = Core.describe(snapshot);
+    } else $("assistantContext").textContent = "正在更新实验…";
+    document
+      .querySelectorAll("[data-question], #sendQuestion, #prepareComparison")
+      .forEach((button) => {
+        button.disabled = !snapshot || !!controller || operationRunning;
+      });
+    $("runComparison").disabled = !snapshot || !plan || operationRunning;
+    $("runChallenge").disabled =
+      !snapshot ||
+      operationRunning ||
+      challengeComplete ||
+      !$("predictionChoices").querySelector("input:checked");
+  }
+  document.addEventListener("lightlab:change", refresh);
+  document.addEventListener("lightlab:busy", refresh);
+  document.addEventListener("lightlab:measure", refresh);
+  function feedback(id, text, error = false) {
+    const node = $(id);
+    node.hidden = false;
+    node.textContent = text;
+    node.classList.toggle("feedback-error", error);
+  }
+  function freeze(value) {
+    if (value && typeof value === "object" && !Object.isFrozen(value)) {
+      Object.values(value).forEach(freeze);
+      Object.freeze(value);
+    }
+    return value;
+  }
+  function speakReply(text) {
+    if (!voiceSpeak || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(
+        String(text || "").replace(/\s+/g, " ").slice(0, 360),
+      );
+      utter.lang = "zh-CN";
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+    } catch {
+      // ignore speech synthesis restrictions
+    }
+  }
+  function inferIntent(message) {
+    if (/(调到|设为|改成|改为|换成|切换|变为|加倍|翻倍|减半|缩小一半|拉远|拉近|旋转\s*-?\d|看看|对比一下|试一下)/.test(message))
+      return "unknown";
+    if (/测量|测点|误差/.test(message)) return "measure";
+    if (/变化|刚才|调参/.test(message)) return "change";
+    return "unknown";
+  }
+  async function ask(message, intent = inferIntent(message)) {
+    const snapshot = LightLab.getSnapshot();
+    if (!snapshot || controller || operationRunning) return;
+    freeze(snapshot);
+    const prior = previous
+      ? freeze(JSON.parse(JSON.stringify(previous)))
+      : null;
+    const requestController = new AbortController();
+    controller = requestController;
+    refresh();
+    $("cancelAnswer").hidden = false;
+    const conversation = $("assistantConversation");
+    conversation.querySelector(".conversation-empty")?.remove();
+    const card = document.createElement("article");
+    card.className = "answer-card";
+    const question = document.createElement("h4");
+    question.textContent = message;
+    const stamp = document.createElement("p");
+    stamp.className = "answer-snapshot";
+    stamp.textContent = `${provider ? provider.name : "预设反馈"} · ${Core.describe(snapshot)}`;
+    const body = document.createElement("p");
+    body.className = "answer-text";
+    body.textContent = "正在生成反馈…";
+    card.append(question, stamp, body);
+    const details = document.createElement("details");
+    details.className = "snapshot-details";
+    const summary = document.createElement("summary");
+    summary.textContent = "查看本次实验快照";
+    const values = document.createElement("p");
+    values.textContent =
+      Object.keys(Core.labels)
+        .map(
+          (key) =>
+            `${Core.labels[key]} ${snapshot.parameters[key]} ${Core.units[key]}`,
+        )
+        .join(" · ") +
+      ` · 测点 ${snapshot.marks.length} 个（含其他光阑的备用参数）`;
+    details.append(summary, values);
+    card.append(details);
+    conversation.prepend(card);
+    while (conversation.children.length > 6)
+      conversation.lastElementChild.remove();
+    conversation.scrollTop = 0;
+    const request = freeze({
+      version: 1,
+      message,
+      intent,
+      snapshot,
+      previous: prior,
+      history: history.slice(-8),
+    });
+    try {
+      const operation = provider
+        ? provider.respond(request, {
+            signal: requestController.signal,
+            onText(text) {
+              if (
+                !requestController.signal.aborted &&
+                controller === requestController &&
+                typeof text === "string"
+              )
+                body.textContent = text;
+            },
+          })
+        : Promise.resolve(
+            intent === "unknown"
+              ? Core.answerQuestion(snapshot, message, prior)
+              : Core.guidance(snapshot, intent, prior),
+          );
+      const aborted = new Promise((_, reject) =>
+        requestController.signal.addEventListener(
+          "abort",
+          () => reject(new DOMException("Aborted", "AbortError")),
+          { once: true },
+        ),
+      );
+      const answer = await Promise.race([operation, aborted]);
+      if (!answer || typeof answer.text !== "string" || !answer.text.trim())
+        throw new Error("未收到有效回答");
+      body.textContent = answer.text;
+      speakReply(answer.text);
+      history.push(
+        { role: "user", text: message },
+        { role: "assistant", text: answer.text },
+      );
+      if (history.length > 8) history.splice(0, history.length - 8);
+      if (answer.customPlan) {
+        const cp = answer.customPlan;
+        const box = document.createElement("div");
+        box.className = "inline-plan-box";
+        const diff = document.createElement("div");
+        diff.className = "inline-plan-diff";
+        diff.textContent = cp.diffText;
+        const runBtn = document.createElement("button");
+        runBtn.type = "button";
+        runBtn.className = "assistant-primary";
+        runBtn.textContent = "确认执行并保存对照";
+        const status = document.createElement("p");
+        status.className = "hint";
+        status.setAttribute("role", "status");
+        runBtn.addEventListener("click", async () => {
+          if (operationRunning) return;
+          operationRunning = true;
+          runBtn.disabled = true;
+          status.textContent = "正在保存基准并计算新图案…";
+          refresh();
+          try {
+            const outcome = await LightLab.runComparison(cp.patch);
+            const resultText = Core.comparisonText(outcome.before, outcome.after);
+            status.textContent = resultText;
+            speakReply(resultText);
+          } catch (error) {
+            status.textContent = `未执行：${error.message}`;
+            runBtn.disabled = false;
+          } finally {
+            operationRunning = false;
+            refresh();
+          }
+        });
+        box.append(diff, runBtn, status);
+        card.append(box);
+      }
+      if (["ring", "minima", "period"].includes(answer.highlight)) {
+        const show = document.createElement("button");
+        show.className = "text-button";
+        show.textContent = "在光屏上标注";
+        const status = document.createElement("p");
+        status.className = "hint";
+        status.setAttribute("role", "status");
+        show.addEventListener("click", () => {
+          try {
+            LightLab.highlight(answer.highlight, snapshot);
+            status.textContent = "已标注理论位置；改变实验参数后自动清除。";
+            if (!wide.matches)
+              $("screenWrap").scrollIntoView({
+                block: "center",
+                behavior: "auto",
+              });
+          } catch (error) {
+            status.textContent = error.message;
+          }
+        });
+        card.append(show, status);
+      }
+      if (["diameter", "spacing", "wavelength"].includes(answer.planId)) {
+        const propose = document.createElement("button");
+        propose.textContent = "查看建议的对照操作";
+        propose.className = "text-button";
+        propose.addEventListener("click", () => {
+          selectTab("compare");
+          $("comparisonIntent").value = answer.planId;
+          preparePlan(answer.planId, snapshot);
+        });
+        card.append(propose);
+      }
+    } catch (error) {
+      body.textContent =
+        error.name === "AbortError"
+          ? "已停止生成。可重新提问。"
+          : `回复未完成：${error.message}。可以重试。`;
+    } finally {
+      if (controller === requestController) {
+        controller = null;
+        $("cancelAnswer").hidden = true;
+        refresh();
+      }
+      conversation.scrollTop = 0;
+    }
+  }
+  document
+    .querySelectorAll("[data-question]")
+    .forEach((button) =>
+      button.addEventListener("click", () =>
+        ask(button.textContent, button.dataset.question),
+      ),
+    );
+  $("assistantForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const message = $("assistantInput").value.trim();
+    if (message && !controller && LightLab.getSnapshot()) {
+      ask(message);
+      $("assistantInput").value = "";
+    }
+  });
+  $("cancelAnswer").addEventListener("click", () => controller?.abort());
+  function preparePlan(id, snapshot = LightLab.getSnapshot()) {
+    $("comparisonFeedback").hidden = true;
+    plan = null;
+    $("operationCard").hidden = true;
+    try {
+      if (!snapshot) throw new Error("实验正在计算，请稍后重试。");
+      plan = Core.makePlan(snapshot, id);
+      $("operationTitle").textContent = plan.title;
+      const diff = $("operationDiff");
+      if (diff) {
+        diff.replaceChildren();
+        const label = document.createElement("span");
+        label.className = "diff-label";
+        label.textContent = `改变参数 · ${Core.labels[plan.key]}`;
+        const values = document.createElement("span");
+        values.className = "diff-values";
+        values.textContent = `${plan.from} → ${plan.to} ${Core.units[plan.key]}`;
+        diff.append(label, values);
+        diff.hidden = false;
+      }
+      $("operationDetails").textContent =
+        `基准：${Core.describe(plan.snapshot)}\n其余光学参数保持不变。`;
+      $("operationCard").hidden = false;
+    } catch (error) {
+      feedback("comparisonFeedback", error.message, true);
+    }
+    refresh();
+  }
+  $("prepareComparison").addEventListener("click", () =>
+    preparePlan($("comparisonIntent").value),
+  );
+  $("comparisonIntent").addEventListener("change", () => {
+    plan = null;
+    $("operationCard").hidden = true;
+    $("comparisonFeedback").hidden = true;
+    refresh();
+  });
+  $("runComparison").addEventListener("click", async () => {
+    if (!plan || operationRunning) return;
+    const current = LightLab.getSnapshot();
+    if (!current || Core.signature(current) !== Core.signature(plan.snapshot)) {
+      feedback(
+        "comparisonFeedback",
+        "实验已变化，请重新生成操作卡，确认新的基准参数。",
+        true,
+      );
+      return;
+    }
+    operationRunning = true;
+    refresh();
+    feedback("comparisonFeedback", "正在保存基准并计算新图案…");
+    try {
+      const outcome = await LightLab.runComparison({ [plan.key]: plan.to });
+      feedback(
+        "comparisonFeedback",
+        Core.comparisonText(outcome.before, outcome.after),
+      );
+      plan = null;
+      $("operationCard").hidden = true;
+    } catch (error) {
+      feedback("comparisonFeedback", error.message, true);
+    } finally {
+      operationRunning = false;
+      refresh();
+    }
+  });
+  function step(name) {
+    const order = ["Predict", "Experiment", "Reflect"];
+    const currentIndex = order.indexOf(name);
+    order.forEach((value, index) => {
+      const node = $("step" + value);
+      if (value === name) node.setAttribute("aria-current", "step");
+      else node.removeAttribute("aria-current");
+      if (index < currentIndex) node.dataset.done = "true";
+      else delete node.dataset.done;
+    });
+  }
+  function renderChallengeChoices(fieldsetId, inputName, items) {
+    const fieldset = $(fieldsetId);
+    const legend = fieldset.querySelector("legend");
+    fieldset.replaceChildren(legend);
+    items.forEach((item) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = inputName;
+      input.value = item.value;
+      const span = document.createElement("span");
+      span.textContent = item.label;
+      label.append(input, span);
+      fieldset.append(label);
+    });
+  }
+  function updateChallengeScore() {
+    const doneCount = challengeRecords.filter((r) => r.done).length;
+    if ($("challengeScore")) {
+      $("challengeScore").textContent = `已通过 ${doneCount} / ${Core.challenges.length}`;
+    }
+    document.querySelectorAll("#challengeLevels [data-level]").forEach((btn) => {
+      const idx = Number(btn.dataset.level);
+      btn.setAttribute("aria-pressed", String(idx === currentLevel));
+      if (challengeRecords[idx]?.done) btn.dataset.done = "true";
+      else delete btn.dataset.done;
+    });
+    const summaryNode = $("assessmentSummary");
+    if (summaryNode) {
+      if (doneCount === Core.challenges.length) {
+        const s = Core.assessmentSummary(challengeRecords);
+        summaryNode.textContent = `实验评估报告：${s.text}`;
+        summaryNode.hidden = false;
+      } else {
+        summaryNode.hidden = true;
+      }
+    }
+  }
+  function loadChallenge(index) {
+    currentLevel = index;
+    const item = Core.challenges[currentLevel];
+    challengeComplete = false;
+    prediction = null;
+    $("challengeKicker").textContent = item.kicker;
+    $("challengePrompt").textContent = item.prompt;
+    $("challengeHint").textContent = item.presetHint;
+    $("reasonLegend").textContent = item.reasonLegend;
+    renderChallengeChoices("predictionChoices", "prediction", item.choices);
+    renderChallengeChoices("reasonChoices", "reason", item.reasons);
+    $("predictionChoices").disabled = false;
+    $("reasonChoices").disabled = false;
+    [
+      "challengeResult",
+      "reflectionForm",
+      "reflectionFeedback",
+      "restartChallenge",
+      "nextChallenge",
+    ].forEach((id) => {
+      if ($(id)) $(id).hidden = true;
+    });
+    $("checkReason").disabled = true;
+    $("stepReflect").textContent = "3 解释";
+    step("Predict");
+    updateChallengeScore();
+    refresh();
+  }
+  document.querySelectorAll("#challengeLevels [data-level]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (operationRunning) return;
+      loadChallenge(Number(btn.dataset.level));
+    });
+  });
+  $("predictionChoices").addEventListener("change", refresh);
+  $("runChallenge").addEventListener("click", async () => {
+    if (operationRunning || challengeComplete) return;
+    prediction = $("predictionChoices").querySelector("input:checked")?.value;
+    if (!prediction) return;
+    const item = Core.challenges[currentLevel];
+    operationRunning = true;
+    $("predictionChoices").disabled = true;
+    step("Experiment");
+    refresh();
+    feedback("challengeResult", item.runningText);
+    try {
+      const outcome = await LightLab.runComparison(item.patch, item.baseline);
+      const evaluation = Core.evaluatePrediction(prediction, currentLevel);
+      const resultText =
+        evaluation.text +
+        "\n" +
+        Core.comparisonText(outcome.before, outcome.after);
+      feedback("challengeResult", resultText);
+      speakReply(evaluation.text);
+      challengeComplete = true;
+      step("Reflect");
+      $("reflectionForm").hidden = false;
+      $("restartChallenge").hidden = false;
+    } catch (error) {
+      feedback("challengeResult", `实验未完成：${error.message}`, true);
+      $("predictionChoices").disabled = false;
+      step("Predict");
+    } finally {
+      operationRunning = false;
+      refresh();
+    }
+  });
+  $("reasonChoices").addEventListener("change", () => {
+    $("checkReason").disabled = false;
+  });
+  $("reflectionForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const answer = $("reasonChoices").querySelector("input:checked")?.value;
+    if (!answer) return;
+    const evalReason = Core.evaluateReason(answer, prediction, currentLevel);
+    feedback("reflectionFeedback", evalReason.text, !evalReason.correct);
+    speakReply(evalReason.text);
+    if (evalReason.correct) {
+      $("reasonChoices").disabled = true;
+      $("checkReason").disabled = true;
+      $("stepReflect").textContent = "3 已完成";
+      challengeRecords[currentLevel] = {
+        done: true,
+        predictionCorrect:
+          prediction === Core.challenges[currentLevel].correctPrediction,
+      };
+      updateChallengeScore();
+      if ($("nextChallenge")) {
+        $("nextChallenge").hidden = currentLevel >= Core.challenges.length - 1;
+      }
+    }
+  });
+  $("nextChallenge")?.addEventListener("click", () => {
+    if (currentLevel < Core.challenges.length - 1) {
+      loadChallenge(currentLevel + 1);
+    }
+  });
+  $("restartChallenge").addEventListener("click", () => {
+    loadChallenge(currentLevel);
+  });
+  // Native Web Speech API voice input & speech synthesis (no external service/key)
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRec && $("voiceInputBtn")) {
+    const voiceBtn = $("voiceInputBtn");
+    const voiceLabel = $("voiceInputLabel");
+    voiceBtn.hidden = false;
+    let recognition = null;
+    let listening = false;
+    voiceBtn.addEventListener("click", () => {
+      if (listening && recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SpeechRec();
+      recognition.lang = "zh-CN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      listening = true;
+      voiceBtn.classList.add("listening");
+      if (voiceLabel) voiceLabel.textContent = "正在聆听…";
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+        if (transcript) {
+          $("assistantInput").value = transcript;
+          if (!controller && LightLab.getSnapshot()) {
+            ask(transcript);
+            $("assistantInput").value = "";
+          }
+        }
+      };
+      recognition.onerror = () => {
+        if (voiceLabel) voiceLabel.textContent = "语音提问";
+      };
+      recognition.onend = () => {
+        listening = false;
+        voiceBtn.classList.remove("listening");
+        if (voiceLabel) voiceLabel.textContent = "语音提问";
+      };
+      try {
+        recognition.start();
+      } catch {
+        listening = false;
+        voiceBtn.classList.remove("listening");
+        if (voiceLabel) voiceLabel.textContent = "语音提问";
+      }
+    });
+  }
+  if ("speechSynthesis" in window && $("voiceSpeakToggle")) {
+    const speakBtn = $("voiceSpeakToggle");
+    speakBtn.hidden = false;
+    speakBtn.addEventListener("click", () => {
+      voiceSpeak = !voiceSpeak;
+      speakBtn.setAttribute("aria-pressed", String(voiceSpeak));
+      if (!voiceSpeak) window.speechSynthesis.cancel();
+    });
+  }
+  // Injection point for a later local/server model adapter. No endpoint or key
+  // is configured here; the physical controller never executes model text.
+  window.LightLabAssistant = Object.freeze({
+    version: 1,
+    setProvider(adapter) {
+      if (
+        adapter !== null &&
+        (typeof adapter?.name !== "string" ||
+          typeof adapter?.respond !== "function")
+      )
+        throw new TypeError(
+          "Provider requires name and respond(request, options)",
+        );
+      controller?.abort();
+      provider = adapter;
+      history.length = 0;
+      $("assistantMode").textContent = provider
+        ? `模型适配器 · ${provider.name}`
+        : "本地物理问答引擎 · 预留大模型接口";
+      $("assistantModeHint").textContent = provider
+        ? "问答由已配置的适配器提供；实验操作仍需点击执行。"
+        : "结合实时实验快照回答提问，支持对话调参与三关评估。";
+    },
+  });
+  loadChallenge(0);
+  openAssistant(wide.matches, false);
+  refresh();
+})();
+
+</script>
+  </body>
+</html>

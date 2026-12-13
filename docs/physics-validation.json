@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-13T08:09:06.330Z",
+  "total": 14,
+  "passed": 14,
+  "scope": "Offline mathematical and numerical validation, simulation only",
+  "checks": [
+    {
+      "name": "Single-slit first minimum and inverse-width scaling",
+      "passed": true,
+      "firstMinimumMm": 66.5
+    },
+    {
+      "name": "Double-slit destructive interference and fringe period",
+      "passed": true,
+      "periodMm": 17.733333333333334
+    },
+    {
+      "name": "Grating principal maximum and narrower principal peak",
+      "passed": true
+    },
+    {
+      "name": "Circular aperture Airy first zero and radial symmetry",
+      "passed": true,
+      "firstDarkRingRadiusMm": 20.277011942305638
+    },
+    {
+      "name": "Rotation and wavelength / distance similarity",
+      "passed": true
+    },
+    {
+      "name": "single numerical FFT agrees with independent analytic expression",
+      "passed": true,
+      "maximumAbsoluteError": 0.0013599994106744395,
+      "parsevalRelativeError": 6.217248937900877e-15
+    },
+    {
+      "name": "double numerical FFT agrees with independent analytic expression",
+      "passed": true,
+      "maximumAbsoluteError": 0.007783483949755965,
+      "parsevalRelativeError": 4.0708177569589075e-14
+    },
+    {
+      "name": "grating numerical FFT agrees with independent analytic expression",
+      "passed": true,
+      "maximumAbsoluteError": 0.008269176290388702,
+      "parsevalRelativeError": 1.865174681370263e-14
+    },
+    {
+      "name": "circle numerical FFT agrees with independent analytic expression",
+      "passed": true,
+      "maximumAbsoluteError": 0.0020025079812493463,
+      "parsevalRelativeError": 1.2043417012969885e-13
+    },
+    {
+      "name": "Sampling convergence for a non-grid-aligned slit",
+      "passed": true,
+      "rmsError128": 0.015990813311802233,
+      "rmsError256": 0.002378421137080922
+    },
+    {
+      "name": "Custom aperture translation preserves far-field intensity",
+      "passed": true,
+      "maximumAbsoluteError": 1.5543122344752192e-15
+    },
+    {
+      "name": "Odd screen sampling includes the normalized central maximum",
+      "passed": true,
+      "centralIntensity": 1
+    },
+    {
+      "name": "Empty aperture returns finite zero intensity",
+      "passed": true
+    },
+    {
+      "name": "Custom field remains finite across wavelength and screen ranges",
+      "passed": true
+    }
+  ]
+}

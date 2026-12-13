@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>助教适配器测试 · 仅本地模拟</title>
+<style>body{margin:0;background:#101e25;color:#edf5f6;font:14px system-ui}header{padding:12px}button{padding:10px;margin:4px}iframe{width:100%;height:calc(100vh - 100px);border:0}</style>
+<header>测试夹具：以下适配器均为本地模拟，不会连接模型。
+  <button id="stream">模拟流式回答与操作卡</button>
+  <button id="slow">模拟慢响应</button>
+  <button id="error">模拟接口失败</button>
+  <button id="demo">恢复预设反馈</button>
+  <span id="status" role="status">等待实验加载</span>
+</header>
+<iframe id="lab" title="测试中的实验" src="../dist/index.html"></iframe>
+<script>
+const frame = document.getElementById('lab');
+const status = document.getElementById('status');
+frame.addEventListener('load', () => { status.textContent = '实验已加载'; });
+function set(adapter) { frame.contentWindow.LightLabAssistant.setProvider(adapter); status.textContent = adapter ? adapter.name : '预设反馈'; }
+document.getElementById('stream').onclick = () => set({name:'测试模拟', async respond(request,{signal,onText}) {
+  if (!Object.isFrozen(request.snapshot.parameters)) throw new Error('快照未冻结');
+  onText('流式测试：已读取实验快照…');
+  await new Promise(resolve => setTimeout(resolve,500));
+  if(signal.aborted) throw new DOMException('Aborted','AbortError');
+  return {text:`适配器测试完成。提问时孔径为 ${request.snapshot.parameters.diameter} mm。`,highlight:'ring',planId:'diameter'};
+}});
+document.getElementById('slow').onclick = () => set({name:'慢响应测试', async respond(request,{onText}) {
+  onText('等待中的模拟回答，可以点击停止。');
+  await new Promise(resolve => setTimeout(resolve,10000));
+  // Deliberately ignore cancellation: the UI must reject late updates anyway.
+  onText('不应覆盖已停止的回答');
+  return {text:'不应覆盖已停止的回答'};
+}});
+document.getElementById('error').onclick = () => set({name:'失败测试', async respond() { throw new Error('模拟连接失败'); }});
+document.getElementById('demo').onclick = () => set(null);
+</script>
+</html>
